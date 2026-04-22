@@ -1,0 +1,52 @@
+# Pensea Theme
+
+> 思海 · 文艺范 Obsidian 主题
+
+为 [Pensea 插件](https://github.com/y15865708228-pixel/yang) 设计的配套 Obsidian 主题。也可独立使用。
+
+## 设计理念
+
+- **温暖柔和** — 暖灰底色、柔化阴影，像翻开的旧书
+- **轻盈呼吸** — 轻字重、宽字距、宽松行高
+- **编辑质感** — 衬线标题、阅读导向、纸张触感
+- **含蓄交互** — 柔和过渡、淡入效果、不突兀
+
+## 安装
+
+### 手动安装
+
+1. 下载 `theme.css` 和 `manifest.json`
+2. 在 Vault 中创建 `.obsidian/themes/Pensea/` 目录
+3. 将两个文件放入该目录
+4. Obsidian → 设置 → 外观 → 主题 → 选择 **Pensea**
+
+### BRAT 安装
+
+1. 安装 [BRAT](https://github.com/TfTHacker/obsidian42-brat) 插件
+2. BRAT 设置 → Add Beta Theme → 输入 `https://github.com/y15865708228-pixel/pensea-theme`
+3. 启用主题
+
+## 特性
+
+- 浅色/深色双模式
+- 衬线体标题（Noto Serif SC / Georgia）
+- 温暖配色（暖灰背景 + 靛蓝强调）
+- 柔和 Callout 样式
+- 药丸形标签
+- 精致的双链/外链样式
+- 图谱视图配色
+- 移动端适配
+- 与 Pensea 插件完美配合
+
+## 推荐字体
+
+为获得最佳体验，建议安装：
+
+- **标题/正文**：[Noto Serif SC](https://fonts.google.com/noto/specimen/Noto+Serif+SC)（免费）
+- **代码**：[JetBrains Mono](https://www.jetbrains.com/lp/mono/)（免费）
+
+不安装也能用，会回退到系统字体。
+
+## License
+
+MIT
