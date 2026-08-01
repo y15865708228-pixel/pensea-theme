@@ -746,21 +746,21 @@ code {
 /* ─── Custom Callouts (ParaWaves) ─── */
 
 .callout[data-callout="target"] {
-  --callout-color: 149, 133, 180;
+  --callout-color: rgb(149, 133, 180);
   --callout-icon: crosshair;
 }
 
 .callout[data-callout="spark"] {
-  --callout-color: 201, 168, 76;
+  --callout-color: rgb(201, 168, 76);
   --callout-icon: sparkles;
 }
 
 .callout[data-callout="heart"] {
-  --callout-color: 196, 114, 126;
+  --callout-color: rgb(196, 114, 126);
   --callout-icon: heart;
 }
 
 .callout[data-callout="person"] {
-  --callout-color: 99, 102, 241;
+  --callout-color: rgb(99, 102, 241);
   --callout-icon: user;
 }
