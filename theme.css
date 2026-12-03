@@ -303,6 +303,21 @@ strong {
   font-weight: 650;
 }
 
+/* Use the note font for phone headings so Han characters, digits and Latin letters
+   share the system text stack and continue to honor the user's text font. */
+@media screen {
+  .is-phone :is(.markdown-rendered, .markdown-source-view) {
+    --pensea-heading-font: var(--font-text);
+  }
+
+  .is-phone :is(.markdown-rendered, .markdown-source-view) :is(
+    h1, h2, h3, h4, h5, h6, .inline-title, .HyperMD-header, .cm-header
+  ) {
+    font-variant-numeric: lining-nums proportional-nums;
+    letter-spacing: normal;
+  }
+}
+
 /* ─── Reading View ─── */
 
 .markdown-preview-view h1 {
@@ -1449,6 +1464,25 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--scrollbar-active-thumb-bg);
+}
+
+/* The iOS floating sidebar toggle has its own composited glass rim. Paint this
+   single button as a plain rounded surface, keeping its native hit area and focus. */
+.is-ios.is-phone.is-floating-nav .view-header-left > .mod-left-split-toggle.mod-raised {
+  --raised-background: var(--background-primary);
+  --raised-blur: none;
+  --raised-mask-display: none;
+  --raised-mask-border-width: 0px;
+  --raised-shadow: 0 0 0 1px var(--background-modifier-border);
+}
+
+.is-ios.is-phone.is-floating-nav .view-header-left > .mod-left-split-toggle.mod-raised:active {
+  --raised-background: var(--background-secondary-alt);
+}
+
+.is-ios.is-phone.is-floating-nav .view-header-left > .mod-left-split-toggle.mod-raised:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 2px;
 }
 
 /* ─── Title Bar ─── */
