@@ -61,6 +61,14 @@ body {
   --pensea-gold: #795a13;
   --pensea-rose: #904956;
   --pensea-sage: #496c52;
+
+  --graph-node: #4a656b;
+  --graph-node-focused: var(--pensea-indigo);
+  --graph-node-tag: #7a5b26;
+  --graph-node-attachment: #7a4f67;
+  --graph-node-unresolved: #85827c;
+  --graph-line: #878682;
+  --graph-text: #4d4c49;
 }
 
 /* ─── Dark Mode ─── */
@@ -107,6 +115,29 @@ body {
   --pensea-gold: #d7b85c;
   --pensea-rose: #db929d;
   --pensea-sage: #92bb9e;
+
+  --graph-node: #94b9c1;
+  --graph-node-focused: #a4a6ff;
+  --graph-node-tag: #d9b871;
+  --graph-node-attachment: #d59bbb;
+  --graph-node-unresolved: #888983;
+  --graph-line: #777974;
+  --graph-text: #c1c0bc;
+}
+
+/* Obsidian samples these elements to paint both graph canvases. */
+.graph-view.color-fill-unresolved {
+  opacity: 1;
+}
+
+.graph-view.color-arrow {
+  color: var(--graph-line);
+  opacity: 1;
+}
+
+.graph-view.color-fill-highlight,
+.graph-view.color-line-highlight {
+  color: var(--graph-node-focused);
 }
 
 /* ─── Typography ─── */
@@ -229,6 +260,48 @@ td {
 
 tr:last-child td {
   border-bottom: none;
+}
+
+/* Keep wide blocks scrollable on a phone without moving the rest of the note. */
+@media screen {
+  .is-phone .markdown-rendered .el-table,
+  .is-phone .markdown-rendered pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .is-phone .markdown-rendered pre {
+    white-space: var(--code-white-space, pre-wrap);
+  }
+
+  .is-phone .markdown-rendered pre code {
+    white-space: inherit;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  .is-phone .markdown-rendered .callout {
+    padding: 10px 12px;
+  }
+
+  .is-phone .markdown-rendered .callout-content {
+    font-size: 1em;
+  }
+
+  .is-phone .markdown-rendered .callout-title-inner {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Older WebKit keeps the native table semantics and scrolls its enclosing callout body. */
+@media screen and (overflow-inline: scroll) {
+  .is-phone .markdown-rendered .callout-content > table {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+  }
 }
 
 /* ─── Horizontal Rule ─── */
