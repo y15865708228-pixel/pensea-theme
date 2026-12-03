@@ -512,9 +512,6 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
 }
 
 /* Keep the current note identifiable when scanning a column of file names. */
-.theme-light .nav-files-container {
-  --pensea-file-dot-opacity: 0.9;
-}
 
 .theme-light .nav-files-container .nav-file-title {
   --nav-item-background-active: #dce9ed;
@@ -542,9 +539,8 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
 }
 
 /* Match the drag label on both dark and light user-chosen accent fills. */
-.theme-light .nav-files-container .is-being-dragged > :is(.nav-folder-title-content, .nav-file-title-content)::before {
+.nav-files-container :is(.nav-folder-title, .nav-file-title).is-being-dragged > :is(.nav-folder-title-content, .nav-file-title-content)::before {
   background-color: currentColor;
-  opacity: 1;
 }
 
 .theme-light .nav-files-container .nav-folder-title.is-being-dragged > :is(.collapse-icon, .nav-folder-collapse-indicator) {
@@ -552,118 +548,378 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
   opacity: 1;
 }
 
-/* ─── Folder Icons & Colors (SVG) ─── */
+/* ─── File explorer icons ─── */
 
-.nav-folder-title[data-path] > .nav-folder-title-content::before {
+.nav-files-container {
+  --pensea-glyph-whale: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12Q19 6 13 6Q7 6 5 10Q3 14 6 17Q11 19 17 16Q19 14 19 12z'/%3E%3Cpath d='M5 10L2 6M5 10L2 14'/%3E%3Cpath d='M15 6L15 3'/%3E%3C/svg%3E");
+  --pensea-glyph-sail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v16'/%3E%3Cpath d='M12 2l7 14H12'/%3E%3Cpath d='M12 8L5 16h7'/%3E%3Cpath d='M4 21Q8 19 12 21Q16 23 20 21'/%3E%3C/svg%3E");
+  --pensea-glyph-compass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z'/%3E%3C/svg%3E");
+  --pensea-glyph-book: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4h6a4 4 0 0 1 4 4v13a1 1 0 0 0-1-1H2z'/%3E%3Cpath d='M22 4h-6a4 4 0 0 0-4 4v13a1 1 0 0 1 1-1h9z'/%3E%3C/svg%3E");
+  --pensea-glyph-anchor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='5' r='3'/%3E%3Cline x1='12' y1='8' x2='12' y2='22'/%3E%3Cpath d='M5 12H2a10 10 0 0 0 20 0h-3'/%3E%3C/svg%3E");
+  --pensea-glyph-drop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2Q7 9 5 13a7 7 0 0 0 14 0Q17 9 12 2z'/%3E%3C/svg%3E");
+  --pensea-glyph-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 12L16 7'/%3E%3Cpath d='M12 12l4 3'/%3E%3C/svg%3E");
+  --pensea-glyph-waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 8Q8 5 12 8Q16 11 21 8'/%3E%3Cpath d='M3 13Q8 10 12 13Q16 16 21 13'/%3E%3Cpath d='M3 18Q8 15 12 18Q16 21 21 18'/%3E%3C/svg%3E");
+  --pensea-glyph-buoy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='10' r='7'/%3E%3Cpath d='M9 10l2 2 4-4'/%3E%3Cpath d='M6 18Q9 16 12 18Q15 20 18 18' opacity='0.5'/%3E%3C/svg%3E");
+  --pensea-glyph-coral: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22v-8'/%3E%3Cpath d='M12 14l-5-4'/%3E%3Cpath d='M12 14l5-4'/%3E%3Cpath d='M7 10l-3-3'/%3E%3Cpath d='M7 10v4'/%3E%3Cpath d='M17 10l3-3'/%3E%3Cpath d='M17 10v4'/%3E%3C/svg%3E");
+  --pensea-glyph-crest: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 14Q7 6 11 10Q14 12 13 7Q12 3 15 2'/%3E%3Ccircle cx='16' cy='4' r='1.5'/%3E%3Cpath d='M3 19Q8 17 12 19Q16 21 21 19' opacity='0.4'/%3E%3C/svg%3E");
+  --pensea-glyph-bulb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3Cpath d='M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z'/%3E%3C/svg%3E");
+  --pensea-glyph-people: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M23 21v-2a4 4 0 0 0-3-3.87'/%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E");
+  --pensea-glyph-checklist: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 11 12 14 22 4'/%3E%3Cpath d='M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'/%3E%3C/svg%3E");
+  --pensea-glyph-cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10L12 5 2 10l10 5 10-5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E");
+  --pensea-glyph-bars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='10' width='3' height='8' rx='1'/%3E%3Crect x='10.5' y='4' width='3' height='14' rx='1'/%3E%3Crect x='16' y='7' width='3' height='11' rx='1'/%3E%3C/svg%3E");
+  --pensea-glyph-person: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E");
+  --pensea-glyph-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 3a9 9 0 0 1 0 18'/%3E%3C/svg%3E");
+  --pensea-glyph-note: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='16' y1='13' x2='8' y2='13'/%3E%3Cline x1='16' y1='17' x2='8' y2='17'/%3E%3C/svg%3E");
+  --pensea-glyph-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='2' y1='12' x2='22' y2='12'/%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/%3E%3C/svg%3E");
+  --pensea-glyph-target: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3C/svg%3E");
+  --pensea-glyph-history: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3Cpath d='M12 7v5l4 2'/%3E%3C/svg%3E");
+  --pensea-glyph-clipboard: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3Crect x='8' y='2' width='8' height='4' rx='1'/%3E%3C/svg%3E");
+  --pensea-glyph-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7V5.5A1.5 1.5 0 0 1 4.5 4H9l2.4 3h8.1A1.5 1.5 0 0 1 21 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z'/%3E%3C/svg%3E");
+  --pensea-glyph-folder-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 18V6a2 2 0 0 1 2-2h4l3 3h6a2 2 0 0 1 2 2'/%3E%3Cpath d='m3 19 3-8h16l-3 9H5a2 2 0 0 1-2-1z'/%3E%3C/svg%3E");
+  --pensea-glyph-paperclip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 14 6.6-6.6a2.1 2.1 0 0 1 3 3L10.4 19a4.3 4.3 0 0 1-6.1-6.1L13 4.2a4 4 0 0 1 5.6 0'/%3E%3C/svg%3E");
+  --pensea-glyph-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='8' cy='8' r='1.4'/%3E%3Cpath d='m3 17 5-5 4 4 4-6 5 6'/%3E%3C/svg%3E");
+  --pensea-glyph-pdf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3h9l5 5v12a1 1 0 0 1-1 1H5z'/%3E%3Cpath d='M14 3v5h5M7.5 16c2-1 4-4 4-6 0 3 1.5 5 4.5 5-3-1-6 0-8.5 2'/%3E%3C/svg%3E");
+  --pensea-glyph-audio: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 17V6l11-2v11M9 9l11-2'/%3E%3Cellipse cx='6' cy='18' rx='3' ry='2.5'/%3E%3Cellipse cx='17' cy='16' rx='3' ry='2.5'/%3E%3C/svg%3E");
+  --pensea-glyph-video: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='5' width='13' height='14' rx='2'/%3E%3Cpath d='m16 10 5-3v10l-5-3z'/%3E%3C/svg%3E");
+  --pensea-glyph-table: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M3 9h18M3 14h18M10 9v11'/%3E%3C/svg%3E");
+  --pensea-glyph-deck: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='13' rx='1.5'/%3E%3Cpath d='M12 16v3m-4 2 4-2 4 2'/%3E%3C/svg%3E");
+  --pensea-glyph-canvas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='3' width='8' height='6' rx='1.5'/%3E%3Crect x='14' y='15' width='8' height='6' rx='1.5'/%3E%3Cpath d='M6 9v7a2 2 0 0 0 2 2h6'/%3E%3C/svg%3E");
+  --pensea-glyph-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h16v11H4zM3 4h18v5H3zM10 13h4'/%3E%3C/svg%3E");
+}
+
+/* One icon slot per row, kept outside the native collapse arrow and file-type badge. */
+:where(.nav-files-container .nav-folder:not(.mod-root)) > .nav-folder-title[data-path] > .nav-folder-title-content::before,
+:where(.nav-files-container) .nav-file-title[data-path] > .nav-file-title-content::before {
+  content: "";
   display: inline-block;
-  vertical-align: middle;
-  width: 16px;
-  height: 16px;
-  margin-right: 5px;
-  flex-shrink: 0;
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-size: 15px;
-  -webkit-mask-position: center;
-  mask-repeat: no-repeat;
-  mask-size: 15px;
-  mask-position: center;
+  width: 15px;
+  height: 15px;
+  margin-inline-end: 5px;
+  vertical-align: -2px;
+  background-color: var(--pensea-tree-ink, currentColor);
+  -webkit-mask: var(--pensea-tree-icon, var(--pensea-glyph-paperclip)) center / contain no-repeat;
+  mask: var(--pensea-tree-icon, var(--pensea-glyph-paperclip)) center / contain no-repeat;
+  pointer-events: none;
 }
 
-/* 0-Inbox — whale (carrying everything in the sea) */
-.nav-folder-title[data-path="0-Inbox"] > .nav-folder-title-content::before {
-  content: "";
-  background-color: var(--pensea-teal);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12Q19 6 13 6Q7 6 5 10Q3 14 6 17Q11 19 17 16Q19 14 19 12z'/%3E%3Cpath d='M5 10L2 6M5 10L2 14'/%3E%3Cpath d='M15 6L15 3'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12Q19 6 13 6Q7 6 5 10Q3 14 6 17Q11 19 17 16Q19 14 19 12z'/%3E%3Cpath d='M5 10L2 6M5 10L2 14'/%3E%3Cpath d='M15 6L15 3'/%3E%3C/svg%3E");
-}
-.nav-folder-title[data-path="0-Inbox"] .nav-folder-title-content { color: var(--pensea-teal); }
-
-/* 1-Projects — sailboat (navigating forward) */
-.nav-folder-title[data-path="1-Projects"] > .nav-folder-title-content::before {
-  content: "";
-  background-color: var(--pensea-ocean);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v16'/%3E%3Cpath d='M12 2l7 14H12'/%3E%3Cpath d='M12 8L5 16h7'/%3E%3Cpath d='M4 21Q8 19 12 21Q16 23 20 21'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v16'/%3E%3Cpath d='M12 2l7 14H12'/%3E%3Cpath d='M12 8L5 16h7'/%3E%3Cpath d='M4 21Q8 19 12 21Q16 23 20 21'/%3E%3C/svg%3E");
-}
-.nav-folder-title[data-path="1-Projects"] .nav-folder-title-content { color: var(--pensea-ocean); }
-
-/* 2-Areas — compass (navigate your domains) */
-.nav-folder-title[data-path="2-Areas"] > .nav-folder-title-content::before {
-  content: "";
-  background-color: var(--pensea-slate);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z'/%3E%3C/svg%3E");
-}
-.nav-folder-title[data-path="2-Areas"] .nav-folder-title-content { color: var(--pensea-slate); }
-
-/* 3-Resources — open book (knowledge pages) */
-.nav-folder-title[data-path="3-Resources"] > .nav-folder-title-content::before {
-  content: "";
-  background-color: var(--pensea-copper);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4h6a4 4 0 0 1 4 4v13a1 1 0 0 0-1-1H2z'/%3E%3Cpath d='M22 4h-6a4 4 0 0 0-4 4v13a1 1 0 0 1 1-1h9z'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4h6a4 4 0 0 1 4 4v13a1 1 0 0 0-1-1H2z'/%3E%3Cpath d='M22 4h-6a4 4 0 0 0-4 4v13a1 1 0 0 1 1-1h9z'/%3E%3C/svg%3E");
-}
-.nav-folder-title[data-path="3-Resources"] .nav-folder-title-content { color: var(--pensea-copper); }
-
-/* 4-Archive — anchor (dropped to deep) */
-.nav-folder-title[data-path="4-Archive"] > .nav-folder-title-content::before {
-  content: "";
-  background-color: var(--pensea-gray);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='5' r='3'/%3E%3Cline x1='12' y1='8' x2='12' y2='22'/%3E%3Cpath d='M5 12H2a10 10 0 0 0 20 0h-3'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='5' r='3'/%3E%3Cline x1='12' y1='8' x2='12' y2='22'/%3E%3Cpath d='M5 12H2a10 10 0 0 0 20 0h-3'/%3E%3C/svg%3E");
-}
-.nav-folder-title[data-path="4-Archive"] .nav-folder-title-content { color: var(--pensea-gray); }
-
-/* Sparks — water drop (spark of idea) */
-.nav-folder-title[data-path="Sparks"] > .nav-folder-title-content::before {
-  content: "";
-  background-color: var(--pensea-gold);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2Q7 9 5 13a7 7 0 0 0 14 0Q17 9 12 2z'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2Q7 9 5 13a7 7 0 0 0 14 0Q17 9 12 2z'/%3E%3C/svg%3E");
-}
-.nav-folder-title[data-path="Sparks"] .nav-folder-title-content { color: var(--pensea-gold); }
-
-/* Daily — tide clock (ocean time) */
-.nav-folder-title[data-path="Daily"] > .nav-folder-title-content::before {
-  content: "";
-  background-color: var(--pensea-rose);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 12L16 7'/%3E%3Cpath d='M12 12l4 3'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 12L16 7'/%3E%3Cpath d='M12 12l4 3'/%3E%3C/svg%3E");
-}
-.nav-folder-title[data-path="Daily"] .nav-folder-title-content { color: var(--pensea-rose); }
-
-/* Templates — waves (repeating patterns) */
-.nav-folder-title[data-path="Templates"] > .nav-folder-title-content::before {
-  content: "";
-  background-color: var(--pensea-template, var(--pensea-gray));
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 8Q8 5 12 8Q16 11 21 8'/%3E%3Cpath d='M3 13Q8 10 12 13Q16 16 21 13'/%3E%3Cpath d='M3 18Q8 15 12 18Q16 21 21 18'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 8Q8 5 12 8Q16 11 21 8'/%3E%3Cpath d='M3 13Q8 10 12 13Q16 16 21 13'/%3E%3Cpath d='M3 18Q8 15 12 18Q16 21 21 18'/%3E%3C/svg%3E");
-}
-.nav-folder-title[data-path="Templates"] .nav-folder-title-content { color: var(--pensea-template, var(--pensea-gray)); }
-
-/* Tasks — buoy (float & track) */
-.nav-folder-title[data-path="Tasks"] > .nav-folder-title-content::before {
-  content: "";
-  background-color: var(--pensea-sage);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='10' r='7'/%3E%3Cpath d='M9 10l2 2 4-4'/%3E%3Cpath d='M6 18Q9 16 12 18Q15 20 18 18' opacity='0.5'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='10' r='7'/%3E%3Cpath d='M9 10l2 2 4-4'/%3E%3Cpath d='M6 18Q9 16 12 18Q15 20 18 18' opacity='0.5'/%3E%3C/svg%3E");
-}
-.nav-folder-title[data-path="Tasks"] .nav-folder-title-content { color: var(--pensea-sage); }
-
-/* LLM-Wiki — coral branches (knowledge growth) */
-.nav-folder-title[data-path="3-Resources/LLM-Wiki"] > .nav-folder-title-content::before {
-  content: "";
-  background-color: var(--pensea-slate);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22v-8'/%3E%3Cpath d='M12 14l-5-4'/%3E%3Cpath d='M12 14l5-4'/%3E%3Cpath d='M7 10l-3-3'/%3E%3Cpath d='M7 10v4'/%3E%3Cpath d='M17 10l3-3'/%3E%3Cpath d='M17 10v4'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22v-8'/%3E%3Cpath d='M12 14l-5-4'/%3E%3Cpath d='M12 14l5-4'/%3E%3Cpath d='M7 10l-3-3'/%3E%3Cpath d='M7 10v4'/%3E%3Cpath d='M17 10l3-3'/%3E%3Cpath d='M17 10v4'/%3E%3C/svg%3E");
+:where(.nav-files-container) .nav-folder-title[data-path] {
+  --pensea-tree-icon: var(--pensea-glyph-folder);
 }
 
-/* Pensea — wave crest (plugin hub) */
-.nav-folder-title[data-path="3-Resources/Pensea"] > .nav-folder-title-content::before {
-  content: "";
-  background-color: var(--pensea-ocean);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 14Q7 6 11 10Q14 12 13 7Q12 3 15 2'/%3E%3Ccircle cx='16' cy='4' r='1.5'/%3E%3Cpath d='M3 19Q8 17 12 19Q16 21 21 19' opacity='0.4'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 14Q7 6 11 10Q14 12 13 7Q12 3 15 2'/%3E%3Ccircle cx='16' cy='4' r='1.5'/%3E%3Cpath d='M3 19Q8 17 12 19Q16 21 21 19' opacity='0.4'/%3E%3C/svg%3E");
+:where(.nav-files-container .nav-folder:not(.is-collapsed)) > .nav-folder-title[data-path] {
+  --pensea-tree-icon: var(--pensea-glyph-folder-open);
+}
+
+:where(.nav-files-container) .nav-folder-title[data-path="0-Inbox"] {
+  --pensea-tree-icon: var(--pensea-glyph-whale);
+  --pensea-tree-ink: var(--pensea-teal);
+}
+
+:where(.nav-files-container) .nav-folder-title[data-path="0-Inbox"] > .nav-folder-title-content { color: var(--pensea-teal); }
+
+:where(.nav-files-container) .nav-folder-title[data-path="1-Projects"] {
+  --pensea-tree-icon: var(--pensea-glyph-sail);
+  --pensea-tree-ink: var(--pensea-ocean);
+}
+
+:where(.nav-files-container) .nav-folder-title[data-path="1-Projects"] > .nav-folder-title-content { color: var(--pensea-ocean); }
+
+:where(.nav-files-container) .nav-folder-title[data-path="2-Areas"] {
+  --pensea-tree-icon: var(--pensea-glyph-compass);
+  --pensea-tree-ink: var(--pensea-slate);
+}
+
+:where(.nav-files-container) .nav-folder-title[data-path="2-Areas"] > .nav-folder-title-content { color: var(--pensea-slate); }
+
+:where(.nav-files-container) .nav-folder-title[data-path="3-Resources"] {
+  --pensea-tree-icon: var(--pensea-glyph-book);
+  --pensea-tree-ink: var(--pensea-copper);
+}
+
+:where(.nav-files-container) .nav-folder-title[data-path="3-Resources"] > .nav-folder-title-content { color: var(--pensea-copper); }
+
+:where(.nav-files-container) .nav-folder-title[data-path="4-Archive"] {
+  --pensea-tree-icon: var(--pensea-glyph-anchor);
+  --pensea-tree-ink: var(--pensea-gray);
+}
+
+:where(.nav-files-container) .nav-folder-title[data-path="4-Archive"] > .nav-folder-title-content { color: var(--pensea-gray); }
+
+:where(.nav-files-container) .nav-folder-title[data-path="Sparks"] {
+  --pensea-tree-icon: var(--pensea-glyph-drop);
+  --pensea-tree-ink: var(--pensea-gold);
+}
+
+:where(.nav-files-container) .nav-folder-title[data-path="Sparks"] > .nav-folder-title-content { color: var(--pensea-gold); }
+
+:where(.nav-files-container) .nav-folder-title[data-path="Daily"] {
+  --pensea-tree-icon: var(--pensea-glyph-clock);
+  --pensea-tree-ink: var(--pensea-rose);
+}
+
+:where(.nav-files-container) .nav-folder-title[data-path="Daily"] > .nav-folder-title-content { color: var(--pensea-rose); }
+
+:where(.nav-files-container) .nav-folder-title[data-path="Templates"] {
+  --pensea-tree-icon: var(--pensea-glyph-waves);
+  --pensea-tree-ink: var(--pensea-template, var(--pensea-gray));
+}
+
+:where(.nav-files-container) .nav-folder-title[data-path="Templates"] > .nav-folder-title-content { color: var(--pensea-template, var(--pensea-gray)); }
+
+:where(.nav-files-container) .nav-folder-title[data-path="Tasks"] {
+  --pensea-tree-icon: var(--pensea-glyph-buoy);
+  --pensea-tree-ink: var(--pensea-sage);
+}
+
+:where(.nav-files-container) .nav-folder-title[data-path="Tasks"] > .nav-folder-title-content { color: var(--pensea-sage); }
+
+:where(.nav-files-container) .nav-folder-title[data-path="3-Resources/LLM-Wiki"] {
+  --pensea-tree-icon: var(--pensea-glyph-coral);
+  --pensea-tree-ink: var(--pensea-slate);
+}
+
+:where(.nav-files-container) .nav-folder-title[data-path="3-Resources/Pensea"] {
+  --pensea-tree-icon: var(--pensea-glyph-crest);
+  --pensea-tree-ink: var(--pensea-ocean);
+}
+
+:where(.nav-files-container) .nav-folder-title:is(
+  [data-path="Clippings" i], [data-path$="/Clippings" i],
+  [data-path="网页剪藏" i], [data-path$="/网页剪藏" i]
+) {
+  --pensea-tree-icon: var(--pensea-glyph-globe);
+  --pensea-tree-ink: var(--pensea-teal);
+}
+
+:where(.nav-files-container) .nav-folder-title:is(
+  [data-path="附件" i], [data-path$="/附件" i],
+  [data-path="attachments" i], [data-path$="/attachments" i]
+) {
+  --pensea-tree-icon: var(--pensea-glyph-paperclip);
+  --pensea-tree-ink: var(--pensea-gray);
+}
+
+:where(.nav-files-container) .nav-folder-title:is(
+  [data-path="图片" i], [data-path$="/图片" i],
+  [data-path="images" i], [data-path$="/images" i]
+) {
+  --pensea-tree-icon: var(--pensea-glyph-image);
+  --pensea-tree-ink: var(--pensea-sage);
+}
+
+/* Context defaults apply only to notes. More specific file names below take priority. */
+
+:where(.nav-files-container) .nav-file-title[data-path$=".md" i] {
+  --pensea-tree-icon: var(--pensea-glyph-note);
+}
+
+:where(.nav-files-container) .nav-file-title:where([data-path^="Daily/" i])[data-path$=".md" i] {
+  --pensea-tree-icon: var(--pensea-glyph-clock);
+  --pensea-tree-ink: var(--pensea-rose);
+}
+
+:where(.nav-files-container) .nav-file-title:where([data-path^="Tasks/" i])[data-path$=".md" i] {
+  --pensea-tree-icon: var(--pensea-glyph-checklist);
+  --pensea-tree-ink: var(--pensea-sage);
+}
+
+:where(.nav-files-container) .nav-file-title:where([data-path^="Sparks/" i])[data-path$=".md" i] {
+  --pensea-tree-icon: var(--pensea-glyph-drop);
+  --pensea-tree-ink: var(--pensea-gold);
+}
+
+:where(.nav-files-container) .nav-file-title:where(
+  [data-path^="Clippings/" i], [data-path*="/Clippings/" i],
+  [data-path^="网页剪藏/"], [data-path*="/网页剪藏/"]
+)[data-path$=".md" i] {
+  --pensea-tree-icon: var(--pensea-glyph-globe);
+  --pensea-tree-ink: var(--pensea-teal);
+}
+
+/* Match the end of the Markdown basename, so a similar folder name cannot classify its children. */
+
+:where(.nav-files-container) .nav-file-title:is(
+  [data-path$="读书笔记.md" i],
+  [data-path$="阅读笔记.md" i],
+  [data-path$="读书摘记.md" i],
+  [data-path$="书摘.md" i]
+) {
+  --pensea-tree-icon: var(--pensea-glyph-book);
+  --pensea-tree-ink: var(--pensea-copper);
+}
+
+:where(.nav-files-container) .nav-file-title[data-path$="概念卡片.md" i] {
+  --pensea-tree-icon: var(--pensea-glyph-bulb);
+  --pensea-tree-ink: var(--pensea-gold);
+}
+
+:where(.nav-files-container) .nav-file-title:is(
+  [data-path$="会议记录.md" i],
+  [data-path$="会议纪要.md" i],
+  [data-path$="周会记录.md" i],
+  [data-path$="周会纪要.md" i]
+) {
+  --pensea-tree-icon: var(--pensea-glyph-people);
+  --pensea-tree-ink: var(--pensea-teal);
+}
+
+:where(.nav-files-container) .nav-file-title:is(
+  [data-path$="检查清单.md" i],
+  [data-path$="任务清单.md" i],
+  [data-path$="待办清单.md" i]
+) {
+  --pensea-tree-icon: var(--pensea-glyph-checklist);
+  --pensea-tree-ink: var(--pensea-sage);
+}
+
+:where(.nav-files-container) .nav-file-title:is(
+  [data-path$="课程笔记.md" i],
+  [data-path$="听课笔记.md" i]
+) {
+  --pensea-tree-icon: var(--pensea-glyph-cap);
+  --pensea-tree-ink: var(--pensea-ocean);
+}
+
+:where(.nav-files-container) .nav-file-title[data-path$="灵感卡片.md" i] {
+  --pensea-tree-icon: var(--pensea-glyph-drop);
+  --pensea-tree-ink: var(--pensea-gold);
+}
+
+:where(.nav-files-container) .nav-file-title:is(
+  [data-path$="每周回顾.md" i],
+  [data-path$="周回顾.md" i],
+  [data-path$="周报.md" i]
+) {
+  --pensea-tree-icon: var(--pensea-glyph-bars);
+  --pensea-tree-ink: var(--pensea-slate);
+}
+
+:where(.nav-files-container) .nav-file-title[data-path$="人物卡片.md" i] {
+  --pensea-tree-icon: var(--pensea-glyph-person);
+  --pensea-tree-ink: var(--pensea-rose);
+}
+
+:where(.nav-files-container) .nav-file-title[data-path$="日记.md" i] {
+  --pensea-tree-icon: var(--pensea-glyph-moon);
+  --pensea-tree-ink: var(--pensea-rose);
+}
+
+:where(.nav-files-container) .nav-file-title[data-path$="通用笔记.md" i] {
+  --pensea-tree-icon: var(--pensea-glyph-note);
+  --pensea-tree-ink: var(--pensea-gray);
+}
+
+:where(.nav-files-container) .nav-file-title[data-path$="网页剪藏.md" i] {
+  --pensea-tree-icon: var(--pensea-glyph-globe);
+  --pensea-tree-ink: var(--pensea-teal);
+}
+
+:where(.nav-files-container) .nav-file-title[data-path$="习惯追踪.md" i] {
+  --pensea-tree-icon: var(--pensea-glyph-target);
+  --pensea-tree-ink: var(--pensea-rose);
+}
+
+:where(.nav-files-container) .nav-file-title:is(
+  [data-path$="项目复盘.md" i],
+  [data-path$="复盘.md" i]
+) {
+  --pensea-tree-icon: var(--pensea-glyph-history);
+  --pensea-tree-ink: var(--pensea-slate);
+}
+
+:where(.nav-files-container) .nav-file-title[data-path$="项目计划.md" i] {
+  --pensea-tree-icon: var(--pensea-glyph-clipboard);
+  --pensea-tree-ink: var(--pensea-ocean);
+}
+
+/* Attachment icons match the final extension, including upper-case extensions. */
+
+:where(.nav-files-container) .nav-file-title[data-path$=".epub" i] {
+  --pensea-tree-icon: var(--pensea-glyph-book);
+  --pensea-tree-ink: var(--pensea-copper);
+}
+
+:where(.nav-files-container) .nav-file-title[data-path$=".pdf" i] {
+  --pensea-tree-icon: var(--pensea-glyph-pdf);
+  --pensea-tree-ink: var(--pensea-rose);
+}
+
+:where(.nav-files-container) .nav-file-title:is(
+  [data-path$=".png" i],
+  [data-path$=".jpg" i],
+  [data-path$=".jpeg" i],
+  [data-path$=".gif" i],
+  [data-path$=".svg" i],
+  [data-path$=".webp" i],
+  [data-path$=".avif" i],
+  [data-path$=".bmp" i],
+  [data-path$=".heic" i],
+  [data-path$=".tif" i],
+  [data-path$=".tiff" i]
+) {
+  --pensea-tree-icon: var(--pensea-glyph-image);
+  --pensea-tree-ink: var(--pensea-sage);
+}
+
+:where(.nav-files-container) .nav-file-title:is(
+  [data-path$=".mp3" i],
+  [data-path$=".m4a" i],
+  [data-path$=".wav" i],
+  [data-path$=".ogg" i],
+  [data-path$=".oga" i],
+  [data-path$=".flac" i],
+  [data-path$=".aac" i]
+) {
+  --pensea-tree-icon: var(--pensea-glyph-audio);
+  --pensea-tree-ink: var(--pensea-slate);
+}
+
+:where(.nav-files-container) .nav-file-title:is(
+  [data-path$=".mp4" i],
+  [data-path$=".mov" i],
+  [data-path$=".mkv" i],
+  [data-path$=".webm" i],
+  [data-path$=".m4v" i]
+) {
+  --pensea-tree-icon: var(--pensea-glyph-video);
+  --pensea-tree-ink: var(--pensea-ocean);
+}
+
+:where(.nav-files-container) .nav-file-title:is(
+  [data-path$=".xls" i],
+  [data-path$=".xlsx" i],
+  [data-path$=".ods" i],
+  [data-path$=".csv" i],
+  [data-path$=".tsv" i],
+  [data-path$=".base" i]
+) {
+  --pensea-tree-icon: var(--pensea-glyph-table);
+  --pensea-tree-ink: var(--pensea-sage);
+}
+
+:where(.nav-files-container) .nav-file-title:is(
+  [data-path$=".ppt" i],
+  [data-path$=".pptx" i],
+  [data-path$=".odp" i]
+) {
+  --pensea-tree-icon: var(--pensea-glyph-deck);
+  --pensea-tree-ink: var(--pensea-copper);
+}
+
+:where(.nav-files-container) .nav-file-title[data-path$=".canvas" i] {
+  --pensea-tree-icon: var(--pensea-glyph-canvas);
+  --pensea-tree-ink: var(--pensea-slate);
+}
+
+:where(.nav-files-container) .nav-file-title:is(
+  [data-path$=".zip" i],
+  [data-path$=".7z" i],
+  [data-path$=".rar" i],
+  [data-path$=".tar" i],
+  [data-path$=".gz" i]
+) {
+  --pensea-tree-icon: var(--pensea-glyph-box);
+  --pensea-tree-ink: var(--pensea-gold);
 }
 
 /* Three ink tones below each category. Explicit colors also work on older clients. */
@@ -803,206 +1059,6 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
 
 .nav-folder-title.is-selected .nav-folder-title-content { color: var(--text-normal); }
 .nav-folder-title.is-being-dragged .nav-folder-title-content { color: inherit; }
-
-/* ─── File Styles (colored dot by parent folder) ─── */
-
-.nav-file-title[data-path] > .nav-file-title-content::before {
-  display: inline-block;
-  vertical-align: middle;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  margin-right: 6px;
-  flex-shrink: 0;
-  opacity: var(--pensea-file-dot-opacity, 0.7);
-}
-
-/* 0-Inbox files — teal dot */
-.nav-file-title[data-path^="0-Inbox/"] > .nav-file-title-content::before {
-  content: "";
-  background-color: var(--pensea-teal);
-}
-
-/* 1-Projects files — indigo dot */
-.nav-file-title[data-path^="1-Projects/"] > .nav-file-title-content::before {
-  content: "";
-  background-color: var(--pensea-ocean);
-}
-
-/* 2-Areas files — purple dot */
-.nav-file-title[data-path^="2-Areas/"] > .nav-file-title-content::before {
-  content: "";
-  background-color: var(--pensea-slate);
-}
-
-/* 3-Resources files — copper dot */
-.nav-file-title[data-path^="3-Resources/"] > .nav-file-title-content::before {
-  content: "";
-  background-color: var(--pensea-copper);
-}
-
-/* 4-Archive files — gray dot */
-.nav-file-title[data-path^="4-Archive/"] > .nav-file-title-content::before {
-  content: "";
-  background-color: var(--pensea-gray);
-}
-
-/* Sparks files — gold dot */
-.nav-file-title[data-path^="Sparks/"] > .nav-file-title-content::before {
-  content: "";
-  background-color: var(--pensea-gold);
-}
-
-/* Daily files — small tide clock icon */
-.nav-file-title[data-path^="Daily/"] > .nav-file-title-content::before {
-  content: "";
-  width: 14px;
-  height: 14px;
-  border-radius: 0;
-  background-color: var(--pensea-rose);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 12L16 7'/%3E%3Cpath d='M12 12l4 3'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 12L16 7'/%3E%3Cpath d='M12 12l4 3'/%3E%3C/svg%3E");
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-size: 13px;
-  -webkit-mask-position: center;
-  mask-repeat: no-repeat;
-  mask-size: 13px;
-  mask-position: center;
-}
-
-/* Tasks files — sage dot */
-.nav-file-title[data-path^="Tasks/"] > .nav-file-title-content::before {
-  content: "";
-  background-color: var(--pensea-sage);
-}
-
-/* ─── Template File Icons (14 templates) ─── */
-
-/* Base style for template file icons */
-.nav-file-title[data-path^="Templates/"] > .nav-file-title-content::before {
-  width: 14px;
-  height: 14px;
-  border-radius: 0;
-  background-color: var(--pensea-template, var(--pensea-gray));
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-size: 13px;
-  -webkit-mask-position: center;
-  mask-repeat: no-repeat;
-  mask-size: 13px;
-  mask-position: center;
-}
-
-/* 读书笔记 — open book */
-.nav-file-title[data-path="Templates/读书笔记.md"] > .nav-file-title-content::before {
-  content: "";
-  background-color: var(--pensea-copper);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4h6a4 4 0 0 1 4 4v13a1 1 0 0 0-1-1H2z'/%3E%3Cpath d='M22 4h-6a4 4 0 0 0-4 4v13a1 1 0 0 1 1-1h9z'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4h6a4 4 0 0 1 4 4v13a1 1 0 0 0-1-1H2z'/%3E%3Cpath d='M22 4h-6a4 4 0 0 0-4 4v13a1 1 0 0 1 1-1h9z'/%3E%3C/svg%3E");
-}
-
-/* 概念卡片 — lightbulb */
-.nav-file-title[data-path="Templates/概念卡片.md"] > .nav-file-title-content::before {
-  content: "";
-  background-color: var(--pensea-gold);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3Cpath d='M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3Cpath d='M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z'/%3E%3C/svg%3E");
-}
-
-/* 会议记录 — users */
-.nav-file-title[data-path="Templates/会议记录.md"] > .nav-file-title-content::before {
-  content: "";
-  background-color: var(--pensea-teal);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M23 21v-2a4 4 0 0 0-3-3.87'/%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M23 21v-2a4 4 0 0 0-3-3.87'/%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E");
-}
-
-/* 检查清单 — check-square */
-.nav-file-title[data-path="Templates/检查清单.md"] > .nav-file-title-content::before {
-  content: "";
-  background-color: var(--pensea-sage);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 11 12 14 22 4'/%3E%3Cpath d='M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 11 12 14 22 4'/%3E%3Cpath d='M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'/%3E%3C/svg%3E");
-}
-
-/* 课程笔记 — graduation cap */
-.nav-file-title[data-path="Templates/课程笔记.md"] > .nav-file-title-content::before {
-  content: "";
-  background-color: var(--pensea-ocean);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10L12 5 2 10l10 5 10-5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10L12 5 2 10l10 5 10-5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E");
-}
-
-/* 灵感卡片 — droplet */
-.nav-file-title[data-path="Templates/灵感卡片.md"] > .nav-file-title-content::before {
-  content: "";
-  background-color: var(--pensea-gold);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2Q7 9 5 13a7 7 0 0 0 14 0Q17 9 12 2z'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2Q7 9 5 13a7 7 0 0 0 14 0Q17 9 12 2z'/%3E%3C/svg%3E");
-}
-
-/* 每周回顾 — bar chart */
-.nav-file-title[data-path="Templates/每周回顾.md"] > .nav-file-title-content::before {
-  content: "";
-  background-color: var(--pensea-slate);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='10' width='3' height='8' rx='1'/%3E%3Crect x='10.5' y='4' width='3' height='14' rx='1'/%3E%3Crect x='16' y='7' width='3' height='11' rx='1'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='10' width='3' height='8' rx='1'/%3E%3Crect x='10.5' y='4' width='3' height='14' rx='1'/%3E%3Crect x='16' y='7' width='3' height='11' rx='1'/%3E%3C/svg%3E");
-}
-
-/* 人物卡片 — user */
-.nav-file-title[data-path="Templates/人物卡片.md"] > .nav-file-title-content::before {
-  content: "";
-  background-color: var(--pensea-rose);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E");
-}
-
-/* 日记 — moon */
-.nav-file-title[data-path="Templates/日记.md"] > .nav-file-title-content::before {
-  content: "";
-  background-color: var(--pensea-rose);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 3a9 9 0 0 1 0 18'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 3a9 9 0 0 1 0 18'/%3E%3C/svg%3E");
-}
-
-/* 通用笔记 — file-text */
-.nav-file-title[data-path="Templates/通用笔记.md"] > .nav-file-title-content::before {
-  content: "";
-  background-color: var(--pensea-gray);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='16' y1='13' x2='8' y2='13'/%3E%3Cline x1='16' y1='17' x2='8' y2='17'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='16' y1='13' x2='8' y2='13'/%3E%3Cline x1='16' y1='17' x2='8' y2='17'/%3E%3C/svg%3E");
-}
-
-/* 网页剪藏 — globe */
-.nav-file-title[data-path="Templates/网页剪藏.md"] > .nav-file-title-content::before {
-  content: "";
-  background-color: var(--pensea-teal);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='2' y1='12' x2='22' y2='12'/%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='2' y1='12' x2='22' y2='12'/%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/%3E%3C/svg%3E");
-}
-
-/* 习惯追踪 — target */
-.nav-file-title[data-path="Templates/习惯追踪.md"] > .nav-file-title-content::before {
-  content: "";
-  background-color: var(--pensea-rose);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3C/svg%3E");
-}
-
-/* 项目复盘 — history/cycle */
-.nav-file-title[data-path="Templates/项目复盘.md"] > .nav-file-title-content::before {
-  content: "";
-  background-color: var(--pensea-slate);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3Cpath d='M12 7v5l4 2'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3Cpath d='M12 7v5l4 2'/%3E%3C/svg%3E");
-}
-
-/* 项目计划 — clipboard */
-.nav-file-title[data-path="Templates/项目计划.md"] > .nav-file-title-content::before {
-  content: "";
-  background-color: var(--pensea-ocean);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3Crect x='8' y='2' width='8' height='4' rx='1'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3Crect x='8' y='2' width='8' height='4' rx='1'/%3E%3C/svg%3E");
-}
 
 /* ─── Workspace Layout ─── */
 
