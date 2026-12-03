@@ -574,6 +574,7 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
   --pensea-glyph-target: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3C/svg%3E");
   --pensea-glyph-history: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3Cpath d='M12 7v5l4 2'/%3E%3C/svg%3E");
   --pensea-glyph-clipboard: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3Crect x='8' y='2' width='8' height='4' rx='1'/%3E%3C/svg%3E");
+  --pensea-glyph-code: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18'/%3E%3C/svg%3E");
   --pensea-glyph-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7V5.5A1.5 1.5 0 0 1 4.5 4H9l2.4 3h8.1A1.5 1.5 0 0 1 21 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z'/%3E%3C/svg%3E");
   --pensea-glyph-folder-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 18V6a2 2 0 0 1 2-2h4l3 3h6a2 2 0 0 1 2 2'/%3E%3Cpath d='m3 19 3-8h16l-3 9H5a2 2 0 0 1-2-1z'/%3E%3C/svg%3E");
   --pensea-glyph-paperclip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 14 6.6-6.6a2.1 2.1 0 0 1 3 3L10.4 19a4.3 4.3 0 0 1-6.1-6.1L13 4.2a4 4 0 0 1 5.6 0'/%3E%3C/svg%3E");
@@ -600,6 +601,23 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
   -webkit-mask: var(--pensea-tree-icon, var(--pensea-glyph-paperclip)) center / contain no-repeat;
   mask: var(--pensea-tree-icon, var(--pensea-glyph-paperclip)) center / contain no-repeat;
   pointer-events: none;
+}
+
+/* Give the native rename field the full label width, including during IME composition. */
+.nav-files-container :is(.nav-file-title, .nav-folder-title) > [contenteditable]:not([contenteditable="false"])::before {
+  content: none;
+}
+
+/* When a row already contains a leading icon, keep that icon and the native disclosure control. */
+.nav-files-container :is(.nav-file-title, .nav-folder-title) > :is(svg, img, .iconize-icon:not(:empty)):not(.collapse-icon, .nav-folder-collapse-indicator) ~ :is(.nav-file-title-content, .nav-folder-title-content)::before {
+  content: none;
+}
+
+@supports selector(:has(> svg)) {
+  .nav-files-container :is(.nav-file-title, .nav-folder-title) > :is(.tree-item-icon, .iconic-sidekick, .iconic-icon):not(.collapse-icon, .nav-folder-collapse-indicator):has(:is(svg, img, .iconic-emoji)) ~ :is(.nav-file-title-content, .nav-folder-title-content)::before,
+  .nav-files-container :is(.nav-file-title, .nav-folder-title) > :is(.nav-file-title-content, .nav-folder-title-content):has(> :is(svg, img, .iconize-icon:not(:empty), .iconic-icon:not(:empty)):first-child)::before {
+    content: none;
+  }
 }
 
 :where(.nav-files-container) .nav-folder-title[data-path] {
@@ -736,12 +754,291 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
   --pensea-tree-ink: var(--pensea-teal);
 }
 
-/* Match the end of the Markdown basename, so a similar folder name cannot classify its children. */
+/* data-path includes ancestors. Use a title cue only when the file is at the root or its
+   parent path lacks the cue. A decorated cue may distinguish a file even when its folder
+   contains the bare word. Exact endings below work in every folder. */
+
+:where(.nav-files-container) .nav-file-title[data-path$=".md" i]:where(
+  [data-path*="读书笔记"], [data-path*="阅读笔记"], [data-path*="读书摘记"], [data-path*="书摘"]
+):where(
+  :not([data-path*="/"]),
+  .nav-folder-title:not(
+    [data-path*="读书笔记"], [data-path*="阅读笔记"], [data-path*="读书摘记"], [data-path*="书摘"]
+  ) + .nav-folder-children > .nav-file > *,
+  .nav-folder-title:not(
+    [data-path*="读书笔记 "], [data-path*="阅读笔记 "], [data-path*="读书摘记 "], [data-path*="书摘 "],
+    [data-path*="【读书笔记】"], [data-path*="【阅读笔记】"], [data-path*="【读书摘记】"], [data-path*="【书摘】"]
+  ) + .nav-folder-children > .nav-file > :is(
+    [data-path*="读书笔记 "], [data-path*="阅读笔记 "], [data-path*="读书摘记 "], [data-path*="书摘 "],
+    [data-path*="【读书笔记】"], [data-path*="【阅读笔记】"], [data-path*="【读书摘记】"], [data-path*="【书摘】"]
+  )
+) {
+  --pensea-tree-icon: var(--pensea-glyph-book);
+  --pensea-tree-ink: var(--pensea-copper);
+}
+
+:where(.nav-files-container) .nav-file-title[data-path$=".md" i]:where(
+  [data-path*="概念卡片"]
+):where(
+  :not([data-path*="/"]),
+  .nav-folder-title:not(
+    [data-path*="概念卡片"]
+  ) + .nav-folder-children > .nav-file > *,
+  .nav-folder-title:not(
+    [data-path*="概念卡片 "]
+  ) + .nav-folder-children > .nav-file > :is(
+    [data-path*="概念卡片 "]
+  )
+) {
+  --pensea-tree-icon: var(--pensea-glyph-bulb);
+  --pensea-tree-ink: var(--pensea-gold);
+}
+
+:where(.nav-files-container) .nav-file-title[data-path$=".md" i]:where(
+  [data-path*="会议记录"], [data-path*="会议纪要"], [data-path*="周会记录"], [data-path*="周会纪要"],
+  [data-path*="例会纪要"], [data-path*="访谈纪要"]
+):where(
+  :not([data-path*="/"]),
+  .nav-folder-title:not(
+    [data-path*="会议记录"], [data-path*="会议纪要"], [data-path*="周会记录"], [data-path*="周会纪要"],
+    [data-path*="例会纪要"], [data-path*="访谈纪要"]
+  ) + .nav-folder-children > .nav-file > *,
+  .nav-folder-title:not(
+    [data-path*="会议记录 "], [data-path*="会议纪要 "], [data-path*="周会记录 "], [data-path*="周会纪要 "],
+    [data-path*="例会纪要 "], [data-path*="访谈纪要 "]
+  ) + .nav-folder-children > .nav-file > :is(
+    [data-path*="会议记录 "], [data-path*="会议纪要 "], [data-path*="周会记录 "], [data-path*="周会纪要 "],
+    [data-path*="例会纪要 "], [data-path*="访谈纪要 "]
+  )
+) {
+  --pensea-tree-icon: var(--pensea-glyph-people);
+  --pensea-tree-ink: var(--pensea-teal);
+}
+
+:where(.nav-files-container) .nav-file-title[data-path$=".md" i]:where(
+  [data-path*="检查清单"], [data-path*="任务清单"], [data-path*="待办清单"], [data-path*="核对清单"]
+):where(
+  :not([data-path*="/"]),
+  .nav-folder-title:not(
+    [data-path*="检查清单"], [data-path*="任务清单"], [data-path*="待办清单"], [data-path*="核对清单"]
+  ) + .nav-folder-children > .nav-file > *,
+  .nav-folder-title:not(
+    [data-path*="检查清单 "], [data-path*="任务清单 "], [data-path*="待办清单 "], [data-path*="核对清单 "]
+  ) + .nav-folder-children > .nav-file > :is(
+    [data-path*="检查清单 "], [data-path*="任务清单 "], [data-path*="待办清单 "], [data-path*="核对清单 "]
+  )
+) {
+  --pensea-tree-icon: var(--pensea-glyph-checklist);
+  --pensea-tree-ink: var(--pensea-sage);
+}
+
+:where(.nav-files-container) .nav-file-title[data-path$=".md" i]:where(
+  [data-path*="课程笔记"], [data-path*="听课笔记"]
+):where(
+  :not([data-path*="/"]),
+  .nav-folder-title:not(
+    [data-path*="课程笔记"], [data-path*="听课笔记"]
+  ) + .nav-folder-children > .nav-file > *,
+  .nav-folder-title:not(
+    [data-path*="课程笔记 "], [data-path*="听课笔记 "]
+  ) + .nav-folder-children > .nav-file > :is(
+    [data-path*="课程笔记 "], [data-path*="听课笔记 "]
+  )
+) {
+  --pensea-tree-icon: var(--pensea-glyph-cap);
+  --pensea-tree-ink: var(--pensea-ocean);
+}
+
+:where(.nav-files-container) .nav-file-title[data-path$=".md" i]:where(
+  [data-path*="灵感卡片"]
+):where(
+  :not([data-path*="/"]),
+  .nav-folder-title:not(
+    [data-path*="灵感卡片"]
+  ) + .nav-folder-children > .nav-file > *,
+  .nav-folder-title:not(
+    [data-path*="灵感卡片 "]
+  ) + .nav-folder-children > .nav-file > :is(
+    [data-path*="灵感卡片 "]
+  )
+) {
+  --pensea-tree-icon: var(--pensea-glyph-drop);
+  --pensea-tree-ink: var(--pensea-gold);
+}
+
+:where(.nav-files-container) .nav-file-title[data-path$=".md" i]:where(
+  [data-path*="每周回顾"], [data-path*="周回顾"], [data-path*="周报"], [data-path*="月报"],
+  [data-path*="季度报告"]
+):where(
+  :not([data-path*="/"]),
+  .nav-folder-title:not(
+    [data-path*="每周回顾"], [data-path*="周回顾"], [data-path*="周报"], [data-path*="月报"],
+    [data-path*="季度报告"]
+  ) + .nav-folder-children > .nav-file > *,
+  .nav-folder-title:not(
+    [data-path*="每周回顾 "], [data-path*="周回顾 "], [data-path*="周报 "], [data-path*="月报 "],
+    [data-path*="季度报告 "]
+  ) + .nav-folder-children > .nav-file > :is(
+    [data-path*="每周回顾 "], [data-path*="周回顾 "], [data-path*="周报 "], [data-path*="月报 "],
+    [data-path*="季度报告 "]
+  )
+) {
+  --pensea-tree-icon: var(--pensea-glyph-bars);
+  --pensea-tree-ink: var(--pensea-slate);
+}
+
+:where(.nav-files-container) .nav-file-title[data-path$=".md" i]:where(
+  [data-path*="人物卡片"]
+):where(
+  :not([data-path*="/"]),
+  .nav-folder-title:not(
+    [data-path*="人物卡片"]
+  ) + .nav-folder-children > .nav-file > *,
+  .nav-folder-title:not(
+    [data-path*="人物卡片 "]
+  ) + .nav-folder-children > .nav-file > :is(
+    [data-path*="人物卡片 "]
+  )
+) {
+  --pensea-tree-icon: var(--pensea-glyph-person);
+  --pensea-tree-ink: var(--pensea-rose);
+}
+
+:where(.nav-files-container) .nav-file-title[data-path$=".md" i]:where(
+  [data-path*="工作日志"], [data-path*="开发日志"]
+):where(
+  :not([data-path*="/"]),
+  .nav-folder-title:not(
+    [data-path*="工作日志"], [data-path*="开发日志"]
+  ) + .nav-folder-children > .nav-file > *,
+  .nav-folder-title:not(
+    [data-path*="工作日志 "], [data-path*="开发日志 "]
+  ) + .nav-folder-children > .nav-file > :is(
+    [data-path*="工作日志 "], [data-path*="开发日志 "]
+  )
+) {
+  --pensea-tree-icon: var(--pensea-glyph-clock);
+  --pensea-tree-ink: var(--pensea-rose);
+}
+
+:where(.nav-files-container) .nav-file-title[data-path$=".md" i]:where(
+  [data-path*="网页剪藏"]
+):where(
+  :not([data-path*="/"]),
+  .nav-folder-title:not(
+    [data-path*="网页剪藏"]
+  ) + .nav-folder-children > .nav-file > *,
+  .nav-folder-title:not(
+    [data-path*="网页剪藏 "]
+  ) + .nav-folder-children > .nav-file > :is(
+    [data-path*="网页剪藏 "]
+  )
+) {
+  --pensea-tree-icon: var(--pensea-glyph-globe);
+  --pensea-tree-ink: var(--pensea-teal);
+}
+
+:where(.nav-files-container) .nav-file-title[data-path$=".md" i]:where(
+  [data-path*="习惯追踪"]
+):where(
+  :not([data-path*="/"]),
+  .nav-folder-title:not(
+    [data-path*="习惯追踪"]
+  ) + .nav-folder-children > .nav-file > *,
+  .nav-folder-title:not(
+    [data-path*="习惯追踪 "]
+  ) + .nav-folder-children > .nav-file > :is(
+    [data-path*="习惯追踪 "]
+  )
+) {
+  --pensea-tree-icon: var(--pensea-glyph-target);
+  --pensea-tree-ink: var(--pensea-rose);
+}
+
+:where(.nav-files-container) .nav-file-title[data-path$=".md" i]:where(
+  [data-path*="项目复盘"], [data-path*="活动复盘"], [data-path*="月度复盘"], [data-path*="变更记录"],
+  [data-path*="更新日志"]
+):where(
+  :not([data-path*="/"]),
+  .nav-folder-title:not(
+    [data-path*="项目复盘"], [data-path*="活动复盘"], [data-path*="月度复盘"], [data-path*="变更记录"],
+    [data-path*="更新日志"]
+  ) + .nav-folder-children > .nav-file > *,
+  .nav-folder-title:not(
+    [data-path*="项目复盘 "], [data-path*="活动复盘 "], [data-path*="月度复盘 "], [data-path*="变更记录 "],
+    [data-path*="更新日志 "], [data-path*="项目复盘（"], [data-path*="活动复盘（"], [data-path*="月度复盘（"],
+    [data-path*="变更记录（"], [data-path*="更新日志（"]
+  ) + .nav-folder-children > .nav-file > :is(
+    [data-path*="项目复盘 "], [data-path*="活动复盘 "], [data-path*="月度复盘 "], [data-path*="变更记录 "],
+    [data-path*="更新日志 "], [data-path*="项目复盘（"], [data-path*="活动复盘（"], [data-path*="月度复盘（"],
+    [data-path*="变更记录（"], [data-path*="更新日志（"]
+  )
+) {
+  --pensea-tree-icon: var(--pensea-glyph-history);
+  --pensea-tree-ink: var(--pensea-slate);
+}
+
+:where(.nav-files-container) .nav-file-title[data-path$=".md" i]:where(
+  [data-path*="项目计划"], [data-path*="迭代计划"], [data-path*="发布计划"]
+):where(
+  :not([data-path*="/"]),
+  .nav-folder-title:not(
+    [data-path*="项目计划"], [data-path*="迭代计划"], [data-path*="发布计划"]
+  ) + .nav-folder-children > .nav-file > *,
+  .nav-folder-title:not(
+    [data-path*="项目计划 "], [data-path*="迭代计划 "], [data-path*="发布计划 "]
+  ) + .nav-folder-children > .nav-file > :is(
+    [data-path*="项目计划 "], [data-path*="迭代计划 "], [data-path*="发布计划 "]
+  )
+) {
+  --pensea-tree-icon: var(--pensea-glyph-clipboard);
+  --pensea-tree-ink: var(--pensea-ocean);
+}
+
+:where(.nav-files-container) .nav-file-title[data-path$=".md" i]:where(
+  [data-path*="使用手册"], [data-path*="操作手册"], [data-path*="使用指南"], [data-path*="操作指南"],
+  [data-path*="安装指南"]
+):where(
+  :not([data-path*="/"]),
+  .nav-folder-title:not(
+    [data-path*="使用手册"], [data-path*="操作手册"], [data-path*="使用指南"], [data-path*="操作指南"],
+    [data-path*="安装指南"]
+  ) + .nav-folder-children > .nav-file > *,
+  .nav-folder-title:not(
+    [data-path*="使用手册 "], [data-path*="操作手册 "], [data-path*="使用指南 "], [data-path*="操作指南 "],
+    [data-path*="安装指南 "], [data-path*="【使用手册】"], [data-path*="【操作手册】"], [data-path*="【使用指南】"],
+    [data-path*="【操作指南】"], [data-path*="【安装指南】"]
+  ) + .nav-folder-children > .nav-file > :is(
+    [data-path*="使用手册 "], [data-path*="操作手册 "], [data-path*="使用指南 "], [data-path*="操作指南 "],
+    [data-path*="安装指南 "], [data-path*="【使用手册】"], [data-path*="【操作手册】"], [data-path*="【使用指南】"],
+    [data-path*="【操作指南】"], [data-path*="【安装指南】"]
+  )
+) {
+  --pensea-tree-icon: var(--pensea-glyph-book);
+  --pensea-tree-ink: var(--pensea-ocean);
+}
+
+:where(.nav-files-container) .nav-file-title[data-path$=".md" i]:where(
+  [data-path*="设计规范"], [data-path*="技术规范"], [data-path*="模块规范"]
+):where(
+  :not([data-path*="/"]),
+  .nav-folder-title:not(
+    [data-path*="设计规范"], [data-path*="技术规范"], [data-path*="模块规范"]
+  ) + .nav-folder-children > .nav-file > *,
+  .nav-folder-title:not(
+    [data-path*="设计规范 "], [data-path*="技术规范 "], [data-path*="模块规范 "]
+  ) + .nav-folder-children > .nav-file > :is(
+    [data-path*="设计规范 "], [data-path*="技术规范 "], [data-path*="模块规范 "]
+  )
+) {
+  --pensea-tree-icon: var(--pensea-glyph-note);
+  --pensea-tree-ink: var(--pensea-gray);
+}
+
+/* An exact basename ending wins if a title mentions two different document types. */
 
 :where(.nav-files-container) .nav-file-title:is(
-  [data-path$="读书笔记.md" i],
-  [data-path$="阅读笔记.md" i],
-  [data-path$="读书摘记.md" i],
+  [data-path$="读书笔记.md" i], [data-path$="阅读笔记.md" i], [data-path$="读书摘记.md" i],
   [data-path$="书摘.md" i]
 ) {
   --pensea-tree-icon: var(--pensea-glyph-book);
@@ -754,27 +1051,23 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
 }
 
 :where(.nav-files-container) .nav-file-title:is(
-  [data-path$="会议记录.md" i],
-  [data-path$="会议纪要.md" i],
-  [data-path$="周会记录.md" i],
-  [data-path$="周会纪要.md" i]
+  [data-path$="会议记录.md" i], [data-path$="会议纪要.md" i], [data-path$="周会记录.md" i],
+  [data-path$="周会纪要.md" i], [data-path$="例会纪要.md" i], [data-path$="访谈纪要.md" i]
 ) {
   --pensea-tree-icon: var(--pensea-glyph-people);
   --pensea-tree-ink: var(--pensea-teal);
 }
 
 :where(.nav-files-container) .nav-file-title:is(
-  [data-path$="检查清单.md" i],
-  [data-path$="任务清单.md" i],
-  [data-path$="待办清单.md" i]
+  [data-path$="检查清单.md" i], [data-path$="任务清单.md" i], [data-path$="待办清单.md" i],
+  [data-path$="核对清单.md" i]
 ) {
   --pensea-tree-icon: var(--pensea-glyph-checklist);
   --pensea-tree-ink: var(--pensea-sage);
 }
 
 :where(.nav-files-container) .nav-file-title:is(
-  [data-path$="课程笔记.md" i],
-  [data-path$="听课笔记.md" i]
+  [data-path$="课程笔记.md" i], [data-path$="听课笔记.md" i]
 ) {
   --pensea-tree-icon: var(--pensea-glyph-cap);
   --pensea-tree-ink: var(--pensea-ocean);
@@ -786,9 +1079,8 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
 }
 
 :where(.nav-files-container) .nav-file-title:is(
-  [data-path$="每周回顾.md" i],
-  [data-path$="周回顾.md" i],
-  [data-path$="周报.md" i]
+  [data-path$="每周回顾.md" i], [data-path$="周回顾.md" i], [data-path$="周报.md" i], [data-path$="月报.md" i],
+  [data-path$="季度报告.md" i]
 ) {
   --pensea-tree-icon: var(--pensea-glyph-bars);
   --pensea-tree-ink: var(--pensea-slate);
@@ -804,7 +1096,10 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
   --pensea-tree-ink: var(--pensea-rose);
 }
 
-:where(.nav-files-container) .nav-file-title[data-path$="通用笔记.md" i] {
+:where(.nav-files-container) .nav-file-title:is(
+  [data-path$="通用笔记.md" i], [data-path$="设计规范.md" i], [data-path$="技术规范.md" i],
+  [data-path$="模块规范.md" i]
+) {
   --pensea-tree-icon: var(--pensea-glyph-note);
   --pensea-tree-ink: var(--pensea-gray);
 }
@@ -820,21 +1115,75 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
 }
 
 :where(.nav-files-container) .nav-file-title:is(
-  [data-path$="项目复盘.md" i],
-  [data-path$="复盘.md" i]
+  [data-path$="项目复盘.md" i], [data-path$="复盘.md" i], [data-path$="活动复盘.md" i],
+  [data-path$="月度复盘.md" i], [data-path$="变更记录.md" i], [data-path$="更新日志.md" i]
 ) {
   --pensea-tree-icon: var(--pensea-glyph-history);
   --pensea-tree-ink: var(--pensea-slate);
 }
 
-:where(.nav-files-container) .nav-file-title[data-path$="项目计划.md" i] {
+:where(.nav-files-container) .nav-file-title:is(
+  [data-path$="项目计划.md" i], [data-path$="迭代计划.md" i], [data-path$="发布计划.md" i]
+) {
   --pensea-tree-icon: var(--pensea-glyph-clipboard);
   --pensea-tree-ink: var(--pensea-ocean);
 }
 
+:where(.nav-files-container) .nav-file-title:is(
+  [data-path$="工作日志.md" i], [data-path$="开发日志.md" i]
+) {
+  --pensea-tree-icon: var(--pensea-glyph-clock);
+  --pensea-tree-ink: var(--pensea-rose);
+}
+
+:where(.nav-files-container) .nav-file-title:is(
+  [data-path$="使用手册.md" i], [data-path$="操作手册.md" i], [data-path$="使用指南.md" i],
+  [data-path$="操作指南.md" i], [data-path$="安装指南.md" i]
+) {
+  --pensea-tree-icon: var(--pensea-glyph-book);
+  --pensea-tree-ink: var(--pensea-ocean);
+}
+
+:where(.nav-files-container) .nav-file-title:is(
+  [data-path="README.md" i], [data-path$="/README.md" i]
+) {
+  --pensea-tree-icon: var(--pensea-glyph-book);
+  --pensea-tree-ink: var(--pensea-ocean);
+}
+
+:where(.nav-files-container) .nav-file-title:is(
+  [data-path="CHANGELOG.md" i], [data-path$="/CHANGELOG.md" i]
+) {
+  --pensea-tree-icon: var(--pensea-glyph-history);
+  --pensea-tree-ink: var(--pensea-slate);
+}
+
 /* Attachment icons match the final extension, including upper-case extensions. */
 
-:where(.nav-files-container) .nav-file-title[data-path$=".epub" i] {
+:where(.nav-files-container) .nav-file-title:is(
+  [data-path$=".doc" i], [data-path$=".docx" i], [data-path$=".docm" i], [data-path$=".odt" i],
+  [data-path$=".rtf" i], [data-path$=".txt" i], [data-path$=".pages" i]
+) {
+  --pensea-tree-icon: var(--pensea-glyph-note);
+  --pensea-tree-ink: var(--pensea-ocean);
+}
+
+:where(.nav-files-container) .nav-file-title:is(
+  [data-path$=".html" i], [data-path$=".htm" i], [data-path$=".css" i], [data-path$=".scss" i],
+  [data-path$=".js" i], [data-path$=".mjs" i], [data-path$=".cjs" i], [data-path$=".jsx" i],
+  [data-path$=".ts" i], [data-path$=".tsx" i], [data-path$=".vue" i], [data-path$=".py" i],
+  [data-path$=".java" i], [data-path$=".go" i], [data-path$=".rs" i], [data-path$=".c" i],
+  [data-path$=".h" i], [data-path$=".cpp" i], [data-path$=".cs" i], [data-path$=".sh" i],
+  [data-path$=".ps1" i], [data-path$=".sql" i], [data-path$=".json" i], [data-path$=".jsonc" i],
+  [data-path$=".yaml" i], [data-path$=".yml" i], [data-path$=".toml" i], [data-path$=".xml" i]
+) {
+  --pensea-tree-icon: var(--pensea-glyph-code);
+  --pensea-tree-ink: var(--pensea-slate);
+}
+
+:where(.nav-files-container) .nav-file-title:is(
+  [data-path$=".epub" i], [data-path$=".mobi" i], [data-path$=".azw3" i], [data-path$=".fb2" i]
+) {
   --pensea-tree-icon: var(--pensea-glyph-book);
   --pensea-tree-ink: var(--pensea-copper);
 }
@@ -855,7 +1204,8 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
   [data-path$=".bmp" i],
   [data-path$=".heic" i],
   [data-path$=".tif" i],
-  [data-path$=".tiff" i]
+  [data-path$=".tiff" i],
+  [data-path$=".jfif" i], [data-path$=".heif" i]
 ) {
   --pensea-tree-icon: var(--pensea-glyph-image);
   --pensea-tree-ink: var(--pensea-sage);
@@ -868,7 +1218,8 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
   [data-path$=".ogg" i],
   [data-path$=".oga" i],
   [data-path$=".flac" i],
-  [data-path$=".aac" i]
+  [data-path$=".aac" i],
+  [data-path$=".opus" i], [data-path$=".aif" i], [data-path$=".aiff" i]
 ) {
   --pensea-tree-icon: var(--pensea-glyph-audio);
   --pensea-tree-ink: var(--pensea-slate);
@@ -879,7 +1230,8 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
   [data-path$=".mov" i],
   [data-path$=".mkv" i],
   [data-path$=".webm" i],
-  [data-path$=".m4v" i]
+  [data-path$=".m4v" i],
+  [data-path$=".avi" i], [data-path$=".mpg" i], [data-path$=".mpeg" i], [data-path$=".ogv" i]
 ) {
   --pensea-tree-icon: var(--pensea-glyph-video);
   --pensea-tree-ink: var(--pensea-ocean);
@@ -891,6 +1243,7 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
   [data-path$=".ods" i],
   [data-path$=".csv" i],
   [data-path$=".tsv" i],
+  [data-path$=".xlsm" i], [data-path$=".numbers" i],
   [data-path$=".base" i]
 ) {
   --pensea-tree-icon: var(--pensea-glyph-table);
@@ -900,13 +1253,17 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
 :where(.nav-files-container) .nav-file-title:is(
   [data-path$=".ppt" i],
   [data-path$=".pptx" i],
-  [data-path$=".odp" i]
+  [data-path$=".odp" i],
+  [data-path$=".pptm" i], [data-path$=".key" i]
 ) {
   --pensea-tree-icon: var(--pensea-glyph-deck);
   --pensea-tree-ink: var(--pensea-copper);
 }
 
-:where(.nav-files-container) .nav-file-title[data-path$=".canvas" i] {
+:where(.nav-files-container) .nav-file-title:is(
+  [data-path$=".canvas" i], [data-path$=".drawio" i], [data-path$=".excalidraw" i],
+  [data-path$=".excalidraw.md" i]
+) {
   --pensea-tree-icon: var(--pensea-glyph-canvas);
   --pensea-tree-ink: var(--pensea-slate);
 }
@@ -916,7 +1273,8 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
   [data-path$=".7z" i],
   [data-path$=".rar" i],
   [data-path$=".tar" i],
-  [data-path$=".gz" i]
+  [data-path$=".gz" i],
+  [data-path$=".bz2" i], [data-path$=".xz" i], [data-path$=".tgz" i]
 ) {
   --pensea-tree-icon: var(--pensea-glyph-box);
   --pensea-tree-ink: var(--pensea-gold);
