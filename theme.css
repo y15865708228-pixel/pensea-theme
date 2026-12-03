@@ -3,6 +3,11 @@
 /* ─── Font ─── */
 
 body {
+  /* Obsidian reads these as whole numbers for the default color picker. */
+  --accent-h: 239;
+  --accent-s: 45%;
+  --accent-l: 53%;
+  --checkbox-marker-color: var(--text-on-accent);
   --font-text-theme: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --font-monospace-theme: "JetBrains Mono", "SF Mono", "Fira Code", "Cascadia Code", Menlo, monospace;
   --font-interface-theme: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
@@ -38,9 +43,9 @@ body {
   --text-success: #396749;
   --text-error: #c4443e;
 
-  --interactive-accent: #5153bc;
+  --interactive-accent: #5153bd;
   --interactive-accent-hover: #4644ac;
-  --interactive-accent-rgb: 81, 83, 188;
+  --interactive-accent-rgb: 81, 83, 189;
 
   --titlebar-background: #f3f2ef;
   --titlebar-background-focused: #f3f2ef;
@@ -123,6 +128,76 @@ body {
   --graph-node-unresolved: #888983;
   --graph-line: #777974;
   --graph-text: #c1c0bc;
+}
+
+/* The Appearance picker writes its HSL components to the body and removes them on reset. */
+:is(.theme-light, .theme-dark):where(body[style*="--accent-h:"]) {
+  --pensea-picked-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --pensea-fill-tone: clamp(23%, var(--accent-l), 32%);
+  --pensea-fill-hover-step: -6%;
+  --interactive-accent: hsl(var(--accent-h), min(40%, var(--accent-s)), var(--pensea-fill-tone));
+  --interactive-accent-hover: hsl(var(--accent-h), min(40%, var(--accent-s)), calc(var(--pensea-fill-tone) + var(--pensea-fill-hover-step)));
+  --color-accent-1: var(--color-accent);
+  --background-modifier-border-focus: var(--color-accent);
+}
+
+.theme-light:where(body[style*="--accent-h:"]) {
+  --color-accent: hsl(var(--accent-h), min(60%, var(--accent-s)), clamp(18%, var(--accent-l), 26%));
+  --color-accent-2: hsl(var(--accent-h), min(60%, var(--accent-s)), clamp(12%, calc(var(--accent-l) - 6%), 20%));
+}
+
+.theme-dark:where(body[style*="--accent-h:"]) {
+  --color-accent: hsl(var(--accent-h), min(70%, var(--accent-s)), clamp(70%, var(--accent-l), 80%));
+  --color-accent-2: hsl(var(--accent-h), min(70%, var(--accent-s)), clamp(78%, calc(var(--accent-l) + 8%), 88%));
+}
+
+/* Newer clients request dark lettering for a bright pick. Keep its button surface light. */
+:is(.theme-light, .theme-dark):where(body[style*="--accent-h:"][style*="--text-on-accent:"]) {
+  --pensea-fill-tone: clamp(65%, var(--accent-l), 88%);
+  --pensea-fill-hover-step: 6%;
+  --pensea-fill-min: 0.68;
+  --pensea-fill-max: 0.91;
+  --pensea-fill-shift: 0.06;
+}
+
+/* Perceptual lightness preserves more of the chosen hue than the older HSL fallback. */
+@supports (color: oklch(from red l c h)) {
+  :is(.theme-light, .theme-dark):where(body[style*="--accent-h:"]) {
+    --interactive-accent: oklch(from var(--pensea-picked-accent) clamp(var(--pensea-fill-min, 0.30), l, var(--pensea-fill-max, 0.50)) min(c, 0.17) h);
+    --interactive-accent-hover: oklch(from var(--interactive-accent) calc(l + var(--pensea-fill-shift, -0.06)) c h);
+  }
+
+  .theme-light:where(body[style*="--accent-h:"]) {
+    --color-accent: oklch(from var(--pensea-picked-accent) clamp(0.29, l, 0.47) min(c, 0.17) h);
+    --color-accent-2: oklch(from var(--color-accent) calc(l - 0.06) c h);
+  }
+
+  .theme-dark:where(body[style*="--accent-h:"]) {
+    --color-accent: oklch(from var(--pensea-picked-accent) clamp(0.74, l, 0.87) min(c, 0.15) h);
+    --color-accent-2: oklch(from var(--color-accent) calc(l + 0.07) c h);
+  }
+}
+
+/* Status backgrounds and Canvas light-label swatches are independent of the picker. */
+:where(body[style*="--accent-h:"][style*="--text-on-accent:"]) :where(
+  button.mod-warning, button.mod-destructive, .message.mod-error, .message.mod-success,
+  .tooltip.mod-error, .setting-hotkey.has-conflict, .setting-delete-hotkey,
+  .setting-group-filter.mod-error, .changelog-item.mod-failed, .changelog-item.mod-success,
+  .canvas-group-label.mod-foreground-light) {
+  --text-on-accent: #fff;
+}
+
+/* Even a near-white or near-black pick needs a visible button edge on the page. */
+:where(body[style*="--accent-h:"]) button.mod-cta:where(:not(.mod-warning, .mod-destructive)) {
+  border: 1px solid var(--color-accent);
+}
+
+.markdown-rendered a:focus-visible,
+button.mod-cta:focus-visible,
+button.mod-warning:focus-visible,
+button.mod-destructive:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 2px;
 }
 
 /* Obsidian samples these elements to paint both graph canvases. */
@@ -217,8 +292,11 @@ blockquote {
   border: 1px solid var(--background-modifier-border);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   padding: 14px 18px;
-  margin: 16px 0;
   background: var(--background-secondary);
+}
+
+.markdown-reading-view :where(.callout) {
+  margin: 16px 0;
 }
 
 .callout-title {
@@ -233,7 +311,7 @@ blockquote {
 
 /* ─── Tables ─── */
 
-table {
+:where(.markdown-rendered, .cm-table-widget) table {
   border-collapse: separate;
   border-spacing: 0;
   border-radius: 12px;
@@ -243,22 +321,20 @@ table {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
-th {
+:where(.markdown-rendered, .cm-table-widget) th {
   background: var(--background-secondary);
   font-weight: 700;
   font-size: 0.8em;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   padding: 10px 16px;
   border-bottom: 2px solid var(--background-modifier-border);
 }
 
-td {
+:where(.markdown-rendered, .cm-table-widget) td {
   padding: 10px 16px;
   border-bottom: 1px solid var(--background-modifier-border);
 }
 
-tr:last-child td {
+:where(.markdown-rendered, .cm-table-widget) tr:last-child td {
   border-bottom: none;
 }
 
