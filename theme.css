@@ -412,16 +412,45 @@ hr,
 
 /* ─── Sidebar / File Explorer ─── */
 
-.nav-folder-title {
-  font-weight: 700;
-  font-size: 0.92em;
-  letter-spacing: 0.02em;
-  color: var(--text-muted);
+/* Use one UI family for Han and Latin when it is available. A user font takes priority. */
+.nav-files-container {
+  font-family: var(--font-interface-override, ""), var(--pensea-tree-fonts, system-ui), sans-serif;
+  --nav-item-color: var(--text-normal);
+}
+
+:where(.nav-files-container:lang(zh)) {
+  --pensea-tree-fonts: "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei UI", system-ui;
+}
+
+:where(.nav-files-container:lang(zh-Hant), .nav-files-container:lang(zh-TW)) {
+  --pensea-tree-fonts: "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei UI", system-ui;
+}
+
+:where(.nav-files-container:lang(zh-HK), .nav-files-container:lang(zh-MO)) {
+  --pensea-tree-fonts: "Noto Sans HK", "Noto Sans CJK HK", "PingFang HK", "Microsoft JhengHei UI", system-ui;
+}
+
+@supports (color: color-mix(in srgb, black, white)) {
+  .nav-files-container {
+    --nav-item-color: color-mix(in srgb, var(--text-muted) 65%, var(--text-normal));
+  }
+}
+
+:where(.nav-files-container) :is(.nav-folder-title, .nav-file-title) {
+  font-size: max(14px, var(--nav-item-size));
+}
+
+:where(.nav-files-container) .nav-folder-title {
+  --nav-item-weight: 600;
+  --nav-item-weight-hover: var(--nav-item-weight);
+  --nav-item-weight-active: var(--nav-item-weight);
+}
+
+:where(.nav-files-container) .nav-folder-title:where([data-path*="/"]) {
+  --nav-item-weight: 500;
 }
 
 .nav-file-title {
-  font-size: 0.84em;
-  font-weight: 400;
   border-radius: 6px;
   padding: 2px 8px;
 }
@@ -432,13 +461,9 @@ hr,
 
 /* ─── Folder Icons & Colors (SVG) ─── */
 
-.nav-folder-title-content {
-  display: inline-flex;
-  align-items: center;
-}
-
 .nav-folder-title[data-path] > .nav-folder-title-content::before {
   display: inline-block;
+  vertical-align: middle;
   width: 16px;
   height: 16px;
   margin-right: 5px;
@@ -552,23 +577,19 @@ hr,
 
 /* ─── Subfolder Styles (muted parent color) ─── */
 
-.nav-folder-title:where([data-path^="0-Inbox/"]) .nav-folder-title-content { color: var(--pensea-teal); font-weight: 600; font-size: 0.88em; }
-.nav-folder-title:where([data-path^="1-Projects/"]) .nav-folder-title-content { color: var(--pensea-indigo); font-weight: 600; font-size: 0.88em; }
-.nav-folder-title:where([data-path^="2-Areas/"]) .nav-folder-title-content { color: var(--pensea-purple); font-weight: 600; font-size: 0.88em; }
-.nav-folder-title:where([data-path^="3-Resources/"]) .nav-folder-title-content { color: var(--pensea-copper); font-weight: 600; font-size: 0.88em; }
-.nav-folder-title:where([data-path^="4-Archive/"]) .nav-folder-title-content { color: var(--pensea-gray); font-weight: 600; font-size: 0.88em; }
+.nav-folder-title:where([data-path^="0-Inbox/"]) .nav-folder-title-content { color: var(--pensea-teal); }
+.nav-folder-title:where([data-path^="1-Projects/"]) .nav-folder-title-content { color: var(--pensea-indigo); }
+.nav-folder-title:where([data-path^="2-Areas/"]) .nav-folder-title-content { color: var(--pensea-purple); }
+.nav-folder-title:where([data-path^="3-Resources/"]) .nav-folder-title-content { color: var(--pensea-copper); }
+.nav-folder-title:where([data-path^="4-Archive/"]) .nav-folder-title-content { color: var(--pensea-gray); }
 
 .nav-folder-title.is-being-dragged .nav-folder-title-content { color: inherit; }
 
 /* ─── File Styles (colored dot by parent folder) ─── */
 
-.nav-file-title-content {
-  display: inline-flex;
-  align-items: center;
-}
-
 .nav-file-title[data-path] > .nav-file-title-content::before {
   display: inline-block;
+  vertical-align: middle;
   width: 5px;
   height: 5px;
   border-radius: 50%;
