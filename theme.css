@@ -1509,25 +1509,6 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
   background: var(--scrollbar-active-thumb-bg);
 }
 
-/* The iOS floating sidebar toggle has its own composited glass rim. Paint this
-   single button as a plain rounded surface, keeping its native hit area and focus. */
-.is-ios.is-phone.is-floating-nav .view-header-left > .mod-left-split-toggle.mod-raised {
-  --raised-background: var(--background-primary);
-  --raised-blur: none;
-  --raised-mask-display: none;
-  --raised-mask-border-width: 0px;
-  --raised-shadow: 0 0 0 1px var(--background-modifier-border);
-}
-
-.is-ios.is-phone.is-floating-nav .view-header-left > .mod-left-split-toggle.mod-raised:active {
-  --raised-background: var(--background-secondary-alt);
-}
-
-.is-ios.is-phone.is-floating-nav .view-header-left > .mod-left-split-toggle.mod-raised:focus-visible {
-  outline: 2px solid var(--text-accent);
-  outline-offset: 2px;
-}
-
 /* ─── Title Bar ─── */
 
 .titlebar {
@@ -1554,6 +1535,55 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
 
 .modal.mod-settings {
   border-radius: 0;
+}
+
+/* Obsidian sets the drawer contents' opacity inline on every swipe frame.
+   Keep file names readable while the workspace and its backdrop track the touch. */
+.is-ios.is-phone .workspace-drawer.mod-left:not(.is-pinned) > .workspace-drawer-inner {
+  /* stylelint-disable-next-line declaration-no-important -- Override the native gesture's inline opacity only. */
+  opacity: 1 !important;
+}
+
+/* Avoid a square corner from the iOS glass mask on these navigation buttons.
+   Keep the host's radius, hit area and layout in the drawer and settings sheet. */
+.is-ios.is-phone.is-floating-nav .workspace-drawer-header {
+  --pensea-ios-button-surface: var(--mobile-sidebar-background);
+}
+
+.is-ios.is-phone.is-floating-nav .modal.mod-settings {
+  --pensea-ios-button-surface: var(--settings-background);
+}
+
+.is-ios.is-phone.is-floating-nav :is(
+  .view-header-left > .mod-left-split-toggle,
+  .workspace-drawer-header > .workspace-drawer-header-icon.mod-settings,
+  .modal.mod-settings > .modal-header-button,
+  .modal.mod-settings .modal-title > .modal-setting-back-button
+).mod-raised {
+  --raised-background: var(--pensea-ios-button-surface, var(--background-primary));
+  --raised-blur: none;
+  --raised-mask-display: none;
+  --raised-mask-border-width: 0px;
+  --raised-shadow: 0 0 0 1px var(--background-modifier-border);
+}
+
+.is-ios.is-phone.is-floating-nav :is(
+  .view-header-left > .mod-left-split-toggle,
+  .workspace-drawer-header > .workspace-drawer-header-icon.mod-settings,
+  .modal.mod-settings > .modal-header-button,
+  .modal.mod-settings .modal-title > .modal-setting-back-button
+).mod-raised:active {
+  --raised-background: var(--background-secondary-alt);
+}
+
+.is-ios.is-phone.is-floating-nav :is(
+  .view-header-left > .mod-left-split-toggle,
+  .workspace-drawer-header > .workspace-drawer-header-icon.mod-settings,
+  .modal.mod-settings > .modal-header-button,
+  .modal.mod-settings .modal-title > .modal-setting-back-button
+).mod-raised:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 2px;
 }
 
 /* ─── Notice ─── */
