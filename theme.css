@@ -507,6 +507,23 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
   font-size: max(14px, var(--nav-item-size));
 }
 
+/* Phone file-tree labels follow the user's navigation size. Preserve the row's
+   original line box when smaller labels appear at deeper levels. */
+:where(.is-phone .nav-files-container) :is(.nav-folder-title, .nav-file-title)[data-path]:not([data-path*="/"]) {
+  --pensea-tree-size-step: 2px;
+}
+
+:where(.is-phone .nav-files-container .nav-folder:not(.mod-root) .nav-folder:not(.mod-root)) > .nav-folder-children > :is(.nav-folder, .nav-file) > :is(.nav-folder-title, .nav-file-title) {
+  --pensea-tree-size-step: -1px;
+}
+
+:where(.is-phone .nav-files-container) :is(.nav-folder-title, .nav-file-title)[data-path]:where(:not([data-path=""], [data-path="/"])) > :is(.nav-folder-title-content, .nav-file-title-content) {
+  --pensea-tree-base-size: max(14px, var(--nav-item-size));
+
+  font-size: max(15px, calc(var(--pensea-tree-base-size) + var(--pensea-tree-size-step, 0px)));
+  line-height: max(calc(var(--pensea-tree-base-size) * var(--line-height-tight)), 1.15em);
+}
+
 :where(.nav-files-container) .nav-folder-title {
   --nav-item-weight: 600;
   --nav-item-weight-hover: var(--nav-item-weight);
