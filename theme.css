@@ -25,18 +25,18 @@ body {
 /* ─── Light Mode ─── */
 
 .theme-light {
-  --color-base-00: #f2f5f4;
-  --color-base-05: #ecf0ef;
-  --color-base-10: #e9edec;
-  --color-base-20: #e2e8e7;
-  --color-base-25: #dce4e4;
-  --color-base-30: #cad4d5;
-  --color-base-35: #b6c4c6;
-  --color-base-40: #9eafb3;
+  --color-base-00: #fdfdfc;
+  --color-base-05: #f8f9f8;
+  --color-base-10: #fbfbf9;
+  --color-base-20: #f4f5f5;
+  --color-base-25: #eef0f0;
+  --color-base-30: #d9dede;
+  --color-base-35: #c5cecf;
+  --color-base-40: #a8b4b6;
   --color-base-50: #778a8f;
   --color-base-60: #586c72;
   --color-base-70: #44585d;
-  --color-base-100: #233239;
+  --color-base-100: #273036;
 
   --titlebar-background: var(--background-secondary);
   --titlebar-background-focused: var(--background-secondary);
@@ -46,17 +46,17 @@ body {
   --background-modifier-border-focus: var(--color-accent);
   --background-primary: var(--color-base-10);
   --background-primary-alt: var(--color-base-05);
-  --background-secondary: #dfe6e6;
-  --background-secondary-alt: #d8e1e2;
+  --background-secondary: var(--color-base-20);
+  --background-secondary-alt: var(--color-base-25);
   --background-modifier-border: var(--color-base-30);
   --background-modifier-form-field: var(--color-base-00);
-  --background-modifier-hover: rgba(47, 89, 102, 0.08);
+  --background-modifier-hover: rgba(41, 78, 89, 0.065);
   --background-modifier-success: #42684e;
   --background-modifier-error: #914b48;
   --background-modifier-error-hover: #7f403d;
   --text-normal: var(--color-base-100);
-  --text-muted: #45575d;
-  --text-faint: #506167;
+  --text-muted: #47545a;
+  --text-faint: #59656a;
   --text-success: #385d44;
   --text-error: #873e3c;
   --text-highlight-bg: #d8d4ae;
@@ -72,15 +72,16 @@ body {
   --color-accent-1: var(--color-accent);
   --color-accent-2: var(--interactive-accent-hover);
 
-  --pensea-teal: #365d5d;
-  --pensea-ocean: #2d596a;
-  --pensea-slate: #495966;
-  --pensea-copper: #65583f;
-  --pensea-gray: #4e5b60;
-  --pensea-gold: #685522;
-  --pensea-rose: #734c46;
-  --pensea-sage: #485d4b;
-  --pensea-subfolder-text: #374348;
+  --pensea-teal: #006b62;
+  --pensea-ocean: #225f9b;
+  --pensea-slate: #7450a0;
+  --pensea-copper: #94501e;
+  --pensea-gray: #505e6a;
+  --pensea-gold: #805706;
+  --pensea-rose: #a5435d;
+  --pensea-sage: #3d703a;
+  --pensea-template: #49677a;
+  --pensea-subfolder-text: #383f43;
 
   --graph-node: #466570;
   --graph-node-focused: #26576d;
@@ -512,6 +513,47 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
   background: var(--background-modifier-hover);
 }
 
+/* Keep the current note identifiable when scanning a column of file names. */
+.theme-light .nav-files-container {
+  --pensea-file-dot-opacity: 0.9;
+}
+
+.theme-light .nav-files-container .nav-file-title {
+  --nav-item-background-active: #dce9ed;
+}
+
+@supports (color: color-mix(in srgb, black, white)) {
+  .theme-light .nav-files-container .nav-file-title {
+    --nav-item-background-active: color-mix(in srgb, var(--color-accent) 12%, var(--background-secondary));
+  }
+}
+
+.theme-light .nav-files-container .nav-file-title.is-active {
+  position: relative;
+}
+
+.theme-light .nav-files-container .nav-file-title.is-active:where(:not(.is-being-dragged))::after {
+  content: "";
+  position: absolute;
+  inset-block: 3px;
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: 2px;
+  background-color: var(--color-accent);
+  pointer-events: none;
+}
+
+/* Match the drag label on both dark and light user-chosen accent fills. */
+.theme-light .nav-files-container .is-being-dragged > :is(.nav-folder-title-content, .nav-file-title-content)::before {
+  background-color: currentColor;
+  opacity: 1;
+}
+
+.theme-light .nav-files-container .nav-folder-title.is-being-dragged > :is(.collapse-icon, .nav-folder-collapse-indicator) {
+  color: var(--text-on-accent);
+  opacity: 1;
+}
+
 /* ─── Folder Icons & Colors (SVG) ─── */
 
 .nav-folder-title[data-path] > .nav-folder-title-content::before {
@@ -595,11 +637,11 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
 /* Templates — waves (repeating patterns) */
 .nav-folder-title[data-path="Templates"] > .nav-folder-title-content::before {
   content: "";
-  background-color: var(--pensea-gray);
+  background-color: var(--pensea-template, var(--pensea-gray));
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 8Q8 5 12 8Q16 11 21 8'/%3E%3Cpath d='M3 13Q8 10 12 13Q16 16 21 13'/%3E%3Cpath d='M3 18Q8 15 12 18Q16 21 21 18'/%3E%3C/svg%3E");
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 8Q8 5 12 8Q16 11 21 8'/%3E%3Cpath d='M3 13Q8 10 12 13Q16 16 21 13'/%3E%3Cpath d='M3 18Q8 15 12 18Q16 21 21 18'/%3E%3C/svg%3E");
 }
-.nav-folder-title[data-path="Templates"] .nav-folder-title-content { color: var(--pensea-gray); }
+.nav-folder-title[data-path="Templates"] .nav-folder-title-content { color: var(--pensea-template, var(--pensea-gray)); }
 
 /* Tasks — buoy (float & track) */
 .nav-folder-title[data-path="Tasks"] > .nav-folder-title-content::before {
@@ -644,7 +686,7 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
   border-radius: 50%;
   margin-right: 6px;
   flex-shrink: 0;
-  opacity: 0.7;
+  opacity: var(--pensea-file-dot-opacity, 0.7);
 }
 
 /* 0-Inbox files — teal dot */
@@ -713,7 +755,7 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
   width: 14px;
   height: 14px;
   border-radius: 0;
-  background-color: var(--pensea-gray);
+  background-color: var(--pensea-template, var(--pensea-gray));
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-size: 13px;
   -webkit-mask-position: center;
