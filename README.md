@@ -42,7 +42,7 @@
 
 为获得最佳体验，建议安装：
 
-- **标题/正文**：[Noto Serif SC](https://fonts.google.com/noto/specimen/Noto+Serif+SC)（免费）
+- **笔记标题**：[Noto Serif SC](https://fonts.google.com/noto/specimen/Noto+Serif+SC)（免费）。正文默认使用系统字体，在 Obsidian 外观设置中指定正文字体可以覆盖笔记字体。
 - **代码**：[JetBrains Mono](https://www.jetbrains.com/lp/mono/)（免费）
 
 不安装也能用，会回退到系统字体。
