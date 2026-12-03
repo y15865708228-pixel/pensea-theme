@@ -81,7 +81,6 @@ body {
   --pensea-rose: #a5435d;
   --pensea-sage: #3d703a;
   --pensea-template: #49677a;
-  --pensea-subfolder-text: #383f43;
 
   --graph-node: #466570;
   --graph-node-focused: #26576d;
@@ -160,7 +159,6 @@ body {
   --pensea-gold: #c9b884;
   --pensea-rose: #c6a39c;
   --pensea-sage: #a9c1a9;
-  --pensea-subfolder-text: #c4cfd1;
 
   --graph-node: #97b6be;
   --graph-node-focused: #afd2e0;
@@ -668,9 +666,139 @@ hr { background: linear-gradient(to right, transparent, var(--background-modifie
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 14Q7 6 11 10Q14 12 13 7Q12 3 15 2'/%3E%3Ccircle cx='16' cy='4' r='1.5'/%3E%3Cpath d='M3 19Q8 17 12 19Q16 21 21 19' opacity='0.4'/%3E%3C/svg%3E");
 }
 
-/* Nested folder labels keep the same ink across categories. */
-.nav-folder-title:where([data-path*="/"]) .nav-folder-title-content {
-  color: var(--pensea-subfolder-text);
+/* Three ink tones below each category. Explicit colors also work on older clients. */
+
+.theme-light .nav-files-container {
+  --pensea-depth-1: #424e56;
+  --pensea-depth-2: #525f66;
+  --pensea-depth-3: #626e73;
+}
+
+:where(.theme-light .nav-files-container) [data-path^="0-Inbox/"] {
+  --pensea-depth-1: #236c65;
+  --pensea-depth-2: #4a6e6e;
+  --pensea-depth-3: #627076;
+}
+
+:where(.theme-light .nav-files-container) [data-path^="1-Projects/"] {
+  --pensea-depth-1: #316197;
+  --pensea-depth-2: #4e688c;
+  --pensea-depth-3: #636f7e;
+}
+
+:where(.theme-light .nav-files-container) [data-path^="2-Areas/"] {
+  --pensea-depth-1: #73559c;
+  --pensea-depth-2: #6f628f;
+  --pensea-depth-3: #6b6d7f;
+}
+
+:where(.theme-light .nav-files-container) [data-path^="3-Resources/"] {
+  --pensea-depth-1: #905534;
+  --pensea-depth-2: #826258;
+  --pensea-depth-3: #706d71;
+}
+
+:where(.theme-light .nav-files-container) [data-path^="4-Archive/"] {
+  --pensea-depth-1: #53616c;
+  --pensea-depth-2: #5d6872;
+  --pensea-depth-3: #666f77;
+}
+
+:where(.theme-light .nav-files-container) [data-path^="Daily/"] {
+  --pensea-depth-1: #9f4a61;
+  --pensea-depth-2: #8c5d6c;
+  --pensea-depth-3: #746c76;
+}
+
+:where(.theme-light .nav-files-container) [data-path^="Sparks/"] {
+  --pensea-depth-1: #7e5b2b;
+  --pensea-depth-2: #766556;
+  --pensea-depth-3: #6d6e71;
+}
+
+:where(.theme-light .nav-files-container) [data-path^="Tasks/"] {
+  --pensea-depth-1: #447045;
+  --pensea-depth-2: #56705f;
+  --pensea-depth-3: #647173;
+}
+
+:where(.theme-light .nav-files-container) [data-path^="Templates/"] {
+  --pensea-depth-1: #4e687a;
+  --pensea-depth-2: #5a6c7a;
+  --pensea-depth-3: #657079;
+}
+
+.theme-dark .nav-files-container {
+  --pensea-depth-1: #b1bfc3;
+  --pensea-depth-2: #a1afb5;
+  --pensea-depth-3: #909fa5;
+}
+
+:where(.theme-dark .nav-files-container) [data-path^="0-Inbox/"] {
+  --pensea-depth-1: #97b8b6;
+  --pensea-depth-2: #90aaab;
+  --pensea-depth-3: #889a9f;
+}
+
+:where(.theme-dark .nav-files-container) [data-path^="1-Projects/"] {
+  --pensea-depth-1: #9fbfcc;
+  --pensea-depth-2: #95aeb9;
+  --pensea-depth-3: #8a9ca4;
+}
+
+:where(.theme-dark .nav-files-container) [data-path^="2-Areas/"] {
+  --pensea-depth-1: #abb8c3;
+  --pensea-depth-2: #9caab3;
+  --pensea-depth-3: #8c9aa2;
+}
+
+:where(.theme-dark .nav-files-container) [data-path^="3-Resources/"] {
+  --pensea-depth-1: #bfb099;
+  --pensea-depth-2: #a9a49a;
+  --pensea-depth-3: #91989a;
+}
+
+:where(.theme-dark .nav-files-container) [data-path^="4-Archive/"] {
+  --pensea-depth-1: #a8b8ba;
+  --pensea-depth-2: #9aa9ae;
+  --pensea-depth-3: #8c9aa0;
+}
+
+:where(.theme-dark .nav-files-container) [data-path^="Daily/"] {
+  --pensea-depth-1: #bda09c;
+  --pensea-depth-2: #a89b9b;
+  --pensea-depth-3: #90959a;
+}
+
+:where(.theme-dark .nav-files-container) [data-path^="Sparks/"] {
+  --pensea-depth-1: #c0b288;
+  --pensea-depth-2: #aaa690;
+  --pensea-depth-3: #919997;
+}
+
+:where(.theme-dark .nav-files-container) [data-path^="Tasks/"] {
+  --pensea-depth-1: #a4baa7;
+  --pensea-depth-2: #98aba1;
+  --pensea-depth-3: #8b9b9c;
+}
+
+:where(.theme-dark .nav-files-container) [data-path^="Templates/"] {
+  --pensea-depth-1: #a8b8ba;
+  --pensea-depth-2: #9aa9ae;
+  --pensea-depth-3: #8c9aa0;
+}
+
+/* The vault root can be a synthetic .mod-root folder on older clients. */
+:where(.nav-files-container .nav-folder:not(.mod-root)) > .nav-folder-children > :is(.nav-folder, .nav-file) > :is(.nav-folder-title, .nav-file-title) {
+  --nav-item-color: var(--pensea-depth-1);
+}
+
+:where(.nav-files-container .nav-folder:not(.mod-root) .nav-folder:not(.mod-root)) > .nav-folder-children > :is(.nav-folder, .nav-file) > :is(.nav-folder-title, .nav-file-title) {
+  --nav-item-color: var(--pensea-depth-2);
+}
+
+:where(.nav-files-container .nav-folder:not(.mod-root) .nav-folder:not(.mod-root) .nav-folder:not(.mod-root)) > .nav-folder-children > :is(.nav-folder, .nav-file) > :is(.nav-folder-title, .nav-file-title) {
+  --nav-item-color: var(--pensea-depth-3);
 }
 
 .nav-folder-title.is-selected .nav-folder-title-content { color: var(--text-normal); }
